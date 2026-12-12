@@ -222,8 +222,6 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
 }
 @media(max-width:760px){
   body.lu .site-header{width:calc(100% - 32px)}
-  body.lu .brand{font-size:17px;gap:8px}
-  body.lu .brand img{width:44px;height:44px}
   body.lu .site-nav a,body.lu .public-menu>summary{font-size:18px}
 }
 @media(max-width:640px){
