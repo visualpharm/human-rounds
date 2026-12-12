@@ -158,7 +158,21 @@
     "voicesTitle": "Com as próprias palavras deles",
     "voice1Role": "Balcão de turnos, Hospital de Pinamar",
     "voice2Role": "Secretaria de Saúde, administração",
-    "voice3Role": "Informática e treinamento do hospital"
+    "voice3Role": "Informática e treinamento do hospital",
+    "heroSlide1Label": "Três letras digitadas na busca encontram o consultório de endocrinologia e a próxima consulta",
+    "heroSlide2Label": "Um paciente escreve que está com dor no peito e escolhe o tipo de dor entre três cartões com desenhos",
+    "heroSlide3Label": "Uma paciente diz que está grávida há algum tempo e agenda o pré-natal",
+    "heroS1T1": "end",
+    "heroS1T2": "Endocrinologia",
+    "heroS1T3": "Próxima consulta: amanhã, 15:00",
+    "heroS2T1": "Estou com dor no peito",
+    "heroS2T2": "Pressão",
+    "heroS2T3": "Ardor",
+    "heroS2T4": "Ao caminhar",
+    "heroS3T1": "O que aconteceu?",
+    "heroS3T2": "Acabei de saber",
+    "heroS3T3": "Grávida há um tempo",
+    "heroS3T4": "Agendar pré-natal"
   },
   "docs": {
     "copy": {

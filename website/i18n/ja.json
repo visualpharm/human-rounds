@@ -158,7 +158,21 @@
     "voicesTitle": "利用者の声",
     "voice1Role": "予約窓口、Pinamar病院",
     "voice2Role": "保健省、管理部門",
-    "voice3Role": "病院の情報システム・研修担当"
+    "voice3Role": "病院の情報システム・研修担当",
+    "heroSlide1Label": "検索に入力した数文字で、内分泌科と次の予約枠が見つかる",
+    "heroSlide2Label": "患者が胸が痛いと入力し、絵のついた3枚のカードから痛みの種類を選ぶ",
+    "heroSlide3Label": "患者がしばらく前から妊娠中だと選び、妊婦健診を予約する",
+    "heroS1T1": "内分",
+    "heroS1T2": "内分泌科",
+    "heroS1T3": "次の予約：明日 15:00",
+    "heroS2T1": "胸が痛い",
+    "heroS2T2": "圧迫感",
+    "heroS2T3": "焼ける感じ",
+    "heroS2T4": "歩くとき",
+    "heroS3T1": "どうしましたか？",
+    "heroS3T2": "わかったばかり",
+    "heroS3T3": "しばらく前から妊娠中",
+    "heroS3T4": "妊婦健診を予約"
   },
   "docs": {
     "copy": {

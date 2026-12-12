@@ -158,7 +158,21 @@
     "voicesTitle": "Dans leurs propres mots",
     "voice1Role": "Accueil des rendez-vous, Hospital de Pinamar",
     "voice2Role": "Secrétariat à la Santé, administration",
-    "voice3Role": "Informatique et formation de l'hôpital"
+    "voice3Role": "Informatique et formation de l'hôpital",
+    "heroSlide1Label": "Trois lettres tapées dans la recherche trouvent la consultation d'endocrinologie et son prochain rendez-vous",
+    "heroSlide2Label": "Un patient écrit qu'il a mal à la poitrine et choisit le type de douleur parmi trois cartes illustrées",
+    "heroSlide3Label": "Une patiente indique qu'elle est enceinte depuis un moment et réserve son suivi prénatal",
+    "heroS1T1": "end",
+    "heroS1T2": "Endocrinologie",
+    "heroS1T3": "Prochain rendez-vous : demain, 15 h",
+    "heroS2T1": "J'ai mal à la poitrine",
+    "heroS2T2": "Oppression",
+    "heroS2T3": "Brûlure",
+    "heroS2T4": "Quand je marche",
+    "heroS3T1": "Que s'est-il passé ?",
+    "heroS3T2": "Je viens de l'apprendre",
+    "heroS3T3": "Enceinte depuis un moment",
+    "heroS3T4": "Réserver le suivi prénatal"
   },
   "docs": {
     "copy": {

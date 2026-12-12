@@ -158,7 +158,21 @@
     "voicesTitle": "他们自己的话",
     "voice1Role": "挂号处，Pinamar医院",
     "voice2Role": "卫生局，行政管理",
-    "voice3Role": "医院信息技术与培训"
+    "voice3Role": "医院信息技术与培训",
+    "heroSlide1Label": "在搜索框输入几个字，就能找到内分泌科和最近的就诊时间",
+    "heroSlide2Label": "患者输入胸口疼，然后从三张带图的卡片中选择疼痛类型",
+    "heroSlide3Label": "患者选择已经怀孕一段时间，然后预约产检",
+    "heroS1T1": "内分",
+    "heroS1T2": "内分泌科",
+    "heroS1T3": "最近就诊：明天 15:00",
+    "heroS2T1": "我胸口疼",
+    "heroS2T2": "压迫感",
+    "heroS2T3": "烧灼感",
+    "heroS2T4": "走路时",
+    "heroS3T1": "发生了什么？",
+    "heroS3T2": "刚刚发现",
+    "heroS3T3": "怀孕一段时间了",
+    "heroS3T4": "预约产检"
   },
   "docs": {
     "copy": {

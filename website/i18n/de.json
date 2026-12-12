@@ -158,7 +158,21 @@
     "voicesTitle": "In ihren eigenen Worten",
     "voice1Role": "Termine am Schalter, Hospital de Pinamar",
     "voice2Role": "Gesundheitsministerium, Verwaltung",
-    "voice3Role": "IT und Schulung des Krankenhauses"
+    "voice3Role": "IT und Schulung des Krankenhauses",
+    "heroSlide1Label": "Drei Buchstaben in der Suche finden die endokrinologische Sprechstunde und ihren nächsten Termin",
+    "heroSlide2Label": "Ein Patient schreibt, dass er Schmerzen in der Brust hat, und wählt die Schmerzart aus drei Karten mit Bildern",
+    "heroSlide3Label": "Eine Patientin gibt an, dass sie schon länger schwanger ist, und bucht ihre Vorsorgeuntersuchung",
+    "heroS1T1": "end",
+    "heroS1T2": "Endokrinologie",
+    "heroS1T3": "Nächster Termin: morgen, 15:00",
+    "heroS2T1": "Mir tut die Brust weh",
+    "heroS2T2": "Druck",
+    "heroS2T3": "Brennen",
+    "heroS2T4": "Beim Gehen",
+    "heroS3T1": "Was ist passiert?",
+    "heroS3T2": "Gerade erfahren",
+    "heroS3T3": "Schon länger schwanger",
+    "heroS3T4": "Vorsorge buchen"
   },
   "docs": {
     "copy": {

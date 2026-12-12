@@ -17,6 +17,20 @@
       heroLinkDemo: 'Live demo',
       heroLinkOpenSource: 'GitHub',
       heroLinkDocs: 'Documentation',
+      heroSlide1Label: 'Three letters typed in the search find the endocrinology clinic and its next visit',
+      heroSlide2Label: 'A patient writes that their chest hurts and picks the kind of pain from three picture cards',
+      heroSlide3Label: 'A patient says she has been pregnant for a while and books her prenatal check-up',
+      heroS1T1: 'end',
+      heroS1T2: 'Endocrinology',
+      heroS1T3: 'Next visit: tomorrow, 3 PM',
+      heroS2T1: 'My chest hurts',
+      heroS2T2: 'Pressure',
+      heroS2T3: 'Burning',
+      heroS2T4: 'When I walk',
+      heroS3T1: 'What happened?',
+      heroS3T2: 'Just found out',
+      heroS3T3: 'Pregnant for a while',
+      heroS3T4: 'Book prenatal check-up',
 
       connTitle: 'Connects to the systems your country already runs',
       connTabsLabel: 'Connectors, desk and doctor, AI',
@@ -201,6 +215,20 @@
       heroLinkDemo: 'Demo en vivo',
       heroLinkOpenSource: 'GitHub',
       heroLinkDocs: 'Documentación',
+      heroSlide1Label: 'Tres letras en el buscador encuentran el consultorio de endocrinología y su próximo turno',
+      heroSlide2Label: 'Un paciente escribe que le duele el pecho y elige el tipo de dolor entre tres tarjetas con dibujos',
+      heroSlide3Label: 'Una paciente indica que ya lleva un tiempo de embarazo y reserva su control prenatal',
+      heroS1T1: 'end',
+      heroS1T2: 'Endocrinología',
+      heroS1T3: 'Próximo turno: mañana, 15:00',
+      heroS2T1: 'Me duele el pecho',
+      heroS2T2: 'Opresión',
+      heroS2T3: 'Ardor',
+      heroS2T4: 'Al caminar',
+      heroS3T1: '¿Qué pasó?',
+      heroS3T2: 'Recién me enteré',
+      heroS3T3: 'Ya llevo un tiempo',
+      heroS3T4: 'Reservar control prenatal',
 
       connTitle: 'Se conecta con los sistemas que tu país ya usa',
       connTabsLabel: 'Conectores, mostrador y médico, IA',
@@ -437,6 +465,11 @@
       if (nodes[i].hasAttribute('data-i18n-html')) nodes[i].innerHTML = copy[lang][key];
       else nodes[i].textContent = copy[lang][key];
     }
+    var labelled = document.querySelectorAll('[data-i18n-aria-label]');
+    for (var j = 0; j < labelled.length; j++) {
+      var label = copy[lang][labelled[j].getAttribute('data-i18n-aria-label')];
+      if (label != null) labelled[j].setAttribute('aria-label', label);
+    }
     var alt = document.querySelector('[data-i18n-alt]');
     if (alt) alt.alt = copy[lang][alt.getAttribute('data-i18n-alt')];
     var toggle = document.querySelector('[data-language-toggle]');
@@ -447,6 +480,7 @@
     try { localStorage.setItem('human-rounds-language', lang); } catch {}
     syncDemoLinks(lang);
     syncLocalizedShots(lang);
+    fitSlideText();
     window.dispatchEvent(new CustomEvent('human-rounds:language', { detail: { lang: lang } }));
   }
 
@@ -462,9 +496,84 @@
     }
   }
 
+  /* Words inside the hero drawings. Each <text> carries the room the drawing
+     left for it (data-max, in drawing units) and its drawn size (data-fs). A
+     translation longer than the room is set smaller until it fits; a shorter
+     one keeps the drawn size. Runs again once the web font has arrived,
+     because the fallback font measures differently. */
+  function fitSlideText() {
+    var texts = document.querySelectorAll('.hero-slide text[data-max]');
+    for (var i = 0; i < texts.length; i++) {
+      var node = texts[i];
+      if (typeof node.getComputedTextLength !== 'function') return;
+      var drawn = parseFloat(node.getAttribute('data-fs'));
+      var room = parseFloat(node.getAttribute('data-max'));
+      node.setAttribute('font-size', drawn);
+      var width = node.getComputedTextLength();
+      if (width > room) node.setAttribute('font-size', Math.floor(drawn * room / width * 10) / 10);
+      if (node.getAttribute('data-i18n') === 'heroS1T1') placeCaret(node);
+    }
+  }
+  /* The search caret of slide 1 stands right after the typed word, whatever
+     its length in the visitor's language. */
+  function placeCaret(node) {
+    var caret = document.getElementById('s1-cursor');
+    if (!caret || typeof caret.getBBox !== 'function') return;
+    caret.removeAttribute('transform');
+    var end = parseFloat(node.getAttribute('x')) + node.getComputedTextLength();
+    caret.setAttribute('transform', 'translate(' + Math.round(end + 21 - caret.getBBox().x) + ' 0)');
+  }
+  /* A language with its own script (Cyrillic) pulls another font file after
+     the first fit, and its letters are wider than the fallback's: fit again
+     every time a font finishes loading. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlideText);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitSlideText);
+
+  /* Hero illustrations: three slides in one frame. They change by themselves
+     every few seconds and by the dots under the frame. The change stops while
+     the pointer or the focus is on the block, while the tab is hidden, for
+     good once the visitor picks a slide, and never starts for a visitor who
+     asked for reduced motion. */
+  function initHeroSlides() {
+    var root = document.querySelector('[data-hero-slides]');
+    if (!root) return;
+    var slides = root.querySelectorAll('[data-hero-slide]');
+    var dots = root.querySelectorAll('[data-hero-dot]');
+    if (slides.length < 2) return;
+    var current = 0, timer = null, held = false, picked = false;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n) {
+      current = (n + slides.length) % slides.length;
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.toggle('is-active', i === current);
+        if (dots[i]) dots[i].setAttribute('aria-current', i === current ? 'true' : 'false');
+      }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (still || picked || held || document.hidden) return;
+      timer = setInterval(function () { show(current + 1); }, 6000);
+    }
+    function hold(on) { return function () { held = on; start(); }; }
+    for (var d = 0; d < dots.length; d++) (function (n) {
+      dots[n].addEventListener('click', function () { picked = true; stop(); show(n); });
+    })(d);
+    // a tap on a phone is no hover: only a mouse or a pen holds the slide
+    function pointer(on) { var h = hold(on); return function (e) { if (e.pointerType !== 'touch') h(); }; }
+    root.addEventListener('pointerenter', pointer(true));
+    root.addEventListener('pointerleave', pointer(false));
+    root.addEventListener('focusin', hold(true));
+    root.addEventListener('focusout', hold(false));
+    document.addEventListener('visibilitychange', start);
+    show(0);
+    start();
+  }
+
   function init() {
     var lang = initialLanguage();
     setLanguage(lang);
+    initHeroSlides();
     var toggle = document.querySelector('[data-language-toggle]');
     if (toggle) toggle.addEventListener('click', function () {
       setLanguage(document.documentElement.lang === 'en' ? 'es' : 'en');

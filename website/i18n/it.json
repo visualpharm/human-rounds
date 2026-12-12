@@ -158,7 +158,21 @@
     "voicesTitle": "Con parole loro",
     "voice1Role": "Sportello appuntamenti, Hospital de Pinamar",
     "voice2Role": "Segreteria alla Sanità, amministrazione",
-    "voice3Role": "Informatica e formazione dell'ospedale"
+    "voice3Role": "Informatica e formazione dell'ospedale",
+    "heroSlide1Label": "Tre lettere digitate nella ricerca trovano l'ambulatorio di endocrinologia e la sua prossima visita",
+    "heroSlide2Label": "Un paziente scrive che gli fa male il petto e sceglie il tipo di dolore fra tre schede illustrate",
+    "heroSlide3Label": "Una paziente indica che è incinta da un po' e prenota il controllo prenatale",
+    "heroS1T1": "end",
+    "heroS1T2": "Endocrinologia",
+    "heroS1T3": "Prossima visita: domani, 15:00",
+    "heroS2T1": "Mi fa male il petto",
+    "heroS2T2": "Oppressione",
+    "heroS2T3": "Bruciore",
+    "heroS2T4": "Quando cammino",
+    "heroS3T1": "Cosa è successo?",
+    "heroS3T2": "L'ho appena scoperto",
+    "heroS3T3": "Incinta da un po'",
+    "heroS3T4": "Prenota il controllo prenatale"
   },
   "docs": {
     "copy": {
