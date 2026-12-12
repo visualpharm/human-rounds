@@ -42,11 +42,15 @@
      (photo-zoom's single-photo rule). A page that ever gets a second shot must
      give both the same data-photozoom-group. */
   var V = '?v=1212'; /* one cache version for every docs picture */
+  /* A phone gets the same mockup rendered at 390 px (name-phone[-es].png), so the
+     text in it stays readable; the zoom keeps the full desktop picture. */
   function shot(file, alt, caption) {
+    var phone = file.replace(/(-es)?\.png$/, '-phone$1.png');
     return '<figure class="docs-shot">' +
       '<button type="button" data-photozoom data-photozoom-src="' + SHOT + file + V + '"' +
       ' data-photozoom-alt="' + alt + '" aria-label="' + alt + '">' +
-      '<img src="' + SHOT + file + V + '" alt="' + alt + '" loading="lazy"></button>' +
+      '<picture><source media="(max-width: 560px)" srcset="' + SHOT + phone + V + '">' +
+      '<img src="' + SHOT + file + V + '" alt="' + alt + '" loading="lazy"></picture></button>' +
       (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>';
   }
 
@@ -78,6 +82,7 @@
     en: {
       navDocs: 'Docs',
       docsNext: 'Next',
+      docsStatus: 'Status',
 
       index: {
         title: 'Human Rounds documentation',
@@ -85,7 +90,7 @@
         body:
           '<h2>How one visit runs</h2>' +
           steps([
-            ['visit-before', 'Before.', 'The patient books on the site, in the chat, on WhatsApp or at the desk, with a photo of the referral order. The AI reads the order and staff approve it. A doctor who switches the pre-consult interview on gets the patient’s answers before the visit.'],
+            ['visit-before', 'Before.', 'The patient books on the site, on WhatsApp or at the desk, and the AI reads the photo of the referral order.'],
             ['visit-door', 'At the door.', 'Reception registers the patient. Scanning the ID at the desk instead of typing it is a prototype.'],
             ['visit-room', 'In the room.', 'The clinician opens the day’s list of patients, with a triage colour from the interview and a summary of the record prepared ahead of the visit.'],
             ['visit-after', 'After.', 'The appointment goes into the health record: pushed by the server and retried on its own, or loaded in one click by a browser extension where the record system gives a server no way in.']
@@ -116,9 +121,8 @@
           ]) +
           '<h2>How it works</h2>' +
           '<ul>' +
-            '<li><b>No app to install.</b> The poster is printed per doctor from the staff panel. The patient signs in to their account; where that is not possible, the ID number is enough.</li>' +
+            '<li><b>No app to install.</b> The patient signs in to their account; where that is not possible, the ID number is enough.</li>' +
             '<li><b>The AI asks the follow-ups</b> a clinician would ask about that specific complaint, then stops. It does not run a fixed questionnaire past someone who already answered.</li>' +
-            '<li><b>The result is a triage colour and a summary</b>, waiting in the doctor’s list for that appointment.</li>' +
             '<li><b>The doctor’s confirmation makes the paper.</b> When the interview ends in a prescription or an order, the doctor confirms it and the printable document is ready.</li>' +
           '</ul>' +
           '<h2>Where the model is not trusted</h2>' +
@@ -252,6 +256,7 @@
         status: 'Live at the Pinamar installation.',
         body:
           '<h2>Requests</h2>' +
+          shot('referral-orders.png', 'The Requests list, with the AI’s reading of each referral order') +
           '<p>Every request lands in one list, oldest first, with the AI’s reading of the referral order already attached: what study it asks for, which specialty it belongs to, whether the professional’s signature and licence are there. The person at the desk approves, rejects, or edits and then approves.</p>' +
           '<p>Approving does three things at once — it books the appointment, hands it to the health record, and emails the patient. If the health record is down, the booking and the email still happen and the handoff waits its turn. Detail: <a href="/docs/health-record-handoff">Health-record handoff</a>.</p>' +
           '<p>Rejecting picks a reason from a short curated list rather than typing free text, because the reason is what the patient reads, and it is what turns into the instruction for fixing it. The list is edited in the panel when a new reason turns out to be real.</p>' +
@@ -402,6 +407,7 @@
     es: {
       navDocs: 'Documentación',
       docsNext: 'Seguí con',
+      docsStatus: 'Estado',
 
       index: {
         title: 'Documentación de Human Rounds',
@@ -409,7 +415,7 @@
         body:
           '<h2>Cómo transcurre una consulta</h2>' +
           steps([
-            ['visit-before', 'Antes.', 'El paciente saca turno en el sitio, en el chat, por WhatsApp o en la ventanilla, con una foto de la orden. La IA lee la orden y el equipo la aprueba. El médico que activa la entrevista previa recibe las respuestas del paciente antes de la consulta.'],
+            ['visit-before', 'Antes.', 'El paciente saca turno en el sitio, por WhatsApp o en la ventanilla, y la IA lee la foto de la orden.'],
             ['visit-door', 'En la puerta.', 'Mesa de entrada registra al paciente. Escanear el documento en la ventanilla en vez de tipearlo es un prototipo.'],
             ['visit-room', 'En el consultorio.', 'El médico abre la lista de pacientes del día, con un color de triage que sale de la entrevista y un resumen de la historia preparado antes de la consulta.'],
             ['visit-after', 'Después.', 'El turno pasa a la historia clínica: lo envía el servidor y lo reintenta solo, o lo carga en un clic una extensión del navegador donde el sistema de historia clínica no le da entrada a un servidor.']
@@ -440,9 +446,8 @@
           ]) +
           '<h2>Cómo funciona</h2>' +
           '<ul>' +
-            '<li><b>Sin instalar ninguna app.</b> El cartel se imprime por médico desde el panel. El paciente entra con su cuenta; donde no se puede, alcanza con el número de documento.</li>' +
+            '<li><b>Sin instalar ninguna app.</b> El paciente entra con su cuenta; donde no se puede, alcanza con el número de documento.</li>' +
             '<li><b>La IA repregunta</b> lo que preguntaría un médico sobre ese motivo, y ahí para. No le hace un cuestionario fijo a alguien que ya contestó.</li>' +
-            '<li><b>El resultado es un color de triage y un resumen</b>, esperando en la lista del médico para ese turno.</li>' +
             '<li><b>La confirmación del médico hace el papel.</b> Cuando la entrevista termina en una receta o una orden, el médico la confirma y el documento queda listo para imprimir.</li>' +
           '</ul>' +
           '<h2>Dónde no se le cree al modelo</h2>' +
@@ -576,6 +581,7 @@
         status: 'Funcionando en la instalación de Pinamar.',
         body:
           '<h2>Solicitudes</h2>' +
+          shot('referral-orders-es.png', 'La lista de Solicitudes, con la lectura de la IA de cada orden') +
           '<p>Cada solicitud cae en una sola lista, la más vieja primero, con la lectura de la orden ya hecha al lado: qué estudio pide, a qué especialidad corresponde, si están la firma y la matrícula del profesional. La persona de la ventanilla aprueba, rechaza, o corrige y aprueba.</p>' +
           '<p>Aprobar hace tres cosas de una: da el turno, lo pasa a la historia clínica y le avisa al paciente. Si la historia clínica está caída, el turno y el aviso salen igual y el envío espera su momento. Detalle: <a href="/docs/health-record-handoff">Envío a la historia clínica</a>.</p>' +
           '<p>Rechazar elige un motivo de una lista corta y curada en vez de escribir texto libre, porque el motivo es lo que lee el paciente y es lo que se convierte en la instrucción para arreglarlo. La lista se edita en el panel cuando aparece un motivo nuevo que resulta ser real.</p>' +
@@ -766,7 +772,7 @@
     var c = copy[lang][id];
     if (!host || !c) return;
     var html = '<h1>' + c.title + '</h1><p class="docs-lead">' + c.lead + '</p>';
-    if (c.status) html += '<p class="docs-status"><b>Status:</b> ' + c.status + '</p>';
+    if (c.status) html += '<p class="docs-status"><b>' + (copy[lang].docsStatus || copy.en.docsStatus) + ':</b> ' + c.status + '</p>';
     html += c.body;
 
     var idx = -1;
@@ -779,9 +785,6 @@
     host.innerHTML = html;
     document.title = c.title + ' — Human Rounds';
   }
-
-  /* The status label is the only string the body strings don't carry, and it is
-     the same word in both languages, so it stays inline above. */
 
   // Merge translations from HR_COPY_DOCS (web/i18n-docs.js, {lang: {copy, pages,
   // groups}}) for docs; every language it carries becomes renderable.

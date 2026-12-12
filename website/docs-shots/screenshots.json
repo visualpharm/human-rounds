@@ -11,12 +11,30 @@
       "png_px": "1814x1178",
       "captured": "2026-12-12"
     },
+    "booking-phone.png": {
+      "file": "Booking (EN).dc.html",
+      "etag": "1797074673956330",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
+      "captured": "2026-12-12"
+    },
     "booking-es.png": {
       "file": "Booking.dc.html",
       "etag": "1797074673956330",
       "window": "14in",
       "css_px": "907x589",
       "png_px": "1814x1178",
+      "captured": "2026-12-12"
+    },
+    "booking-phone-es.png": {
+      "file": "Booking.dc.html",
+      "etag": "1797074673956330",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
       "captured": "2026-12-12"
     },
     "referral-orders.png": {
@@ -27,12 +45,30 @@
       "png_px": "2050x1340",
       "captured": "2026-12-12"
     },
+    "referral-orders-phone.png": {
+      "file": "Referral orders (EN).dc.html",
+      "etag": "1797074349007896",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
+      "captured": "2026-12-12"
+    },
     "referral-orders-es.png": {
       "file": "Referral orders.dc.html",
       "etag": "1797074702678032",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
+      "captured": "2026-12-12"
+    },
+    "referral-orders-phone-es.png": {
+      "file": "Referral orders.dc.html",
+      "etag": "1797074702678032",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
       "captured": "2026-12-12"
     },
     "health-record-handoff.png": {
@@ -43,12 +79,30 @@
       "png_px": "2050x1340",
       "captured": "2026-12-12"
     },
+    "health-record-handoff-phone.png": {
+      "file": "Health record handoff (EN).dc.html",
+      "etag": "1797074673956330",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
+      "captured": "2026-12-12"
+    },
     "health-record-handoff-es.png": {
       "file": "Health record handoff.dc.html",
       "etag": "1797074673956330",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
+      "captured": "2026-12-12"
+    },
+    "health-record-handoff-phone-es.png": {
+      "file": "Health record handoff.dc.html",
+      "etag": "1797074673956330",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
       "captured": "2026-12-12"
     },
     "scan-to-register.png": {
@@ -59,12 +113,30 @@
       "png_px": "2050x1340",
       "captured": "2026-12-12"
     },
+    "scan-to-register-phone.png": {
+      "file": "Scan to register (EN).dc.html",
+      "etag": "1797074425258859",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
+      "captured": "2026-12-12"
+    },
     "scan-to-register-es.png": {
       "file": "Scan to register.dc.html",
       "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
+      "captured": "2026-12-12"
+    },
+    "scan-to-register-phone-es.png": {
+      "file": "Scan to register.dc.html",
+      "etag": "1797074425258859",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
       "captured": "2026-12-12"
     },
     "prepared-clinician.png": {
@@ -75,12 +147,30 @@
       "png_px": "2050x1340",
       "captured": "2026-12-12"
     },
+    "prepared-clinician-phone.png": {
+      "file": "Prepared clinician (EN).dc.html",
+      "etag": "1797074425258859",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
+      "captured": "2026-12-12"
+    },
     "prepared-clinician-es.png": {
       "file": "Prepared clinician.dc.html",
       "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
+      "captured": "2026-12-12"
+    },
+    "prepared-clinician-phone-es.png": {
+      "file": "Prepared clinician.dc.html",
+      "etag": "1797074425258859",
+      "shell_css_etag": "1797082331325638",
+      "window": "phone",
+      "css_px": "390x720",
+      "png_px": "780x1440",
       "captured": "2026-12-12"
     },
     "../clinical-summary-concept.png": {

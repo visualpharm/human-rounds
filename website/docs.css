@@ -34,10 +34,13 @@
 .docs-nav li { margin: 0; }
 .docs-nav li a {
   display: block;
-  padding: 5px 0;
+  padding: 5px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
   color: var(--ink);
 }
-.docs-nav li a[aria-current="page"] { font-weight: 700; }
+/* Where you are: a light row fill, so the group headings keep the only bold. */
+.docs-nav li a[aria-current="page"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 /* The phone disclosure row (current page name) only exists below 900px. */
 .docs-nav > details > summary { display: none; }
 .docs-nav > details { display: contents; }
@@ -114,7 +117,8 @@
   box-shadow: 0 18px 44px -34px rgba(26, 23, 18, .8);
 }
 .docs-shot button:hover { border-color: var(--ink); }
-.docs-shot img { width: 100%; }
+.docs-shot picture { display: block; }
+.docs-shot img { display: block; width: 100%; height: auto; }
 .docs-shot figcaption {
   margin-top: 10px;
   color: var(--ink);
@@ -160,6 +164,7 @@
 }
 .docs-article .docs-question p {
   margin: 0 0 16px;
+  text-wrap: balance;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.25;
@@ -182,6 +187,8 @@
   text-align: center;
   font-weight: 600;
 }
+/* Japanese breaks only where the text marks a phrase (<wbr>), never before the final か？. */
+.docs-question p:lang(ja) { word-break: keep-all; line-break: strict; }
 .docs-question img { display: block; width: 100%; max-width: 120px; height: auto; margin: 0 auto 8px; }
 
 .docs-next {
@@ -244,6 +251,8 @@
   .docs-steps b { align-self: end; }
   .docs-steps span { align-self: start; }
   .docs-article .docs-question ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Code wraps on a phone instead of hiding its right half behind a scroll. */
+  .docs-article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .docs-shot { margin-inline: calc(50% - 50vw); }
   .docs-shot button { border-radius: 0; border-left: 0; border-right: 0; }
   /* The caption is text, not the shot: it keeps the header's left edge. */
