@@ -49,9 +49,8 @@ body.lu .hero-lead{font-size:21px;line-height:32px;color:#000;max-width:940px;ma
 body.lu .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:40px 0 56px}
 body.lu .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 28px;border-radius:999px;font-size:18px;line-height:32px;font-weight:400;text-decoration:none;white-space:nowrap;border:1px solid transparent}
 body.lu .hero-links a.btn--primary,body.lu .invitations-section .invite-card:first-child .invite-links a:first-child{background:#000;color:#fff;border-color:#000}
-body.lu .hero-links a.btn--outline{background:transparent;color:#000;border:1px solid var(--line);font-size:18px;font-weight:400}
-body.lu .btn--outline:hover{background:var(--paper-deep)}
-body.lu .hero-link-quiet{margin-left:8px;font-size:18px;font-weight:400;color:#000;text-decoration:none}
+body.lu .hero-links{column-gap:28px}
+body.lu .hero-link-quiet{display:inline-flex;align-items:center;min-height:48px;font-size:18px;font-weight:400;color:#000}
 body.lu .hero-shots{margin:0}
 body.lu .hero-shot{border:0;border-radius:24px;background:var(--paper-deep);box-shadow:none;overflow:hidden}
 body.lu .hero-shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -166,8 +165,9 @@ body.lu .invite-card{background:#fff;border:0;border-radius:8px;padding:28px 26p
 body.lu .invite-card h3{font-size:21px;line-height:24px;max-width:none}
 body.lu .invite-card p,body.lu .invite-facts li{font-size:18px;line-height:28px;color:#000;margin:0}
 body.lu .invite-facts li{font-size:16px;line-height:24px;color:rgba(0,0,0,.7);padding-left:16px;text-wrap:wrap}
-body.lu .invite-links{margin-top:auto;padding-top:12px;gap:8px}
-body.lu .invite-links a{display:inline-flex;align-items:center;min-height:48px;padding:8px 28px;border-radius:999px;border:1px solid var(--line);font-size:18px;line-height:32px;font-weight:400;text-decoration:none;color:#000}
+body.lu .invite-links{margin-top:auto;padding-top:12px;gap:8px 28px;align-items:center}
+body.lu .invite-links a{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;border-radius:0;font-size:18px;line-height:32px;font-weight:400;color:#000}
+body.lu .invitations-section .invite-card:first-child .invite-links a:first-child{padding:8px 28px;border:1px solid #000;border-radius:999px;text-decoration:none}
 
 /* contact: black panel */
 body.lu .contact-section{width:auto;max-width:none;margin:56px 0 0;background:#000;color:#fff;border-radius:24px;padding:104px max(32px,calc((100% - var(--text))/2))}
@@ -229,7 +229,7 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
 @media(max-width:640px){
   body.lu .hero{padding-top:24px}
   body.lu .hero-shot img{aspect-ratio:4/3;object-position:82% 45%}
-  body.lu .hero-links{gap:12px;margin-bottom:40px}
+  body.lu .hero-links{gap:12px 24px;margin-bottom:40px}
   body.lu .hero-links .btn{padding-inline:20px}
   body.lu .hero-shot{border-radius:16px}
   body.lu .system-flow--tiles,body.lu .roadmap-stories,body.lu .invite-grid{grid-template-columns:1fr}

@@ -13,8 +13,8 @@ Human Rounds is running today in a real hospital network, not a demo environment
 
 ## What ships today (Live) vs. what's prototyped vs. planned
 
-- **Live:** service/doctor search, online booking with held slots, AI-read referral orders (handwriting included), rejection-with-next-step (never a dead end), patient accounts, insurance lookup from the national registry, day-before reminders (email + WhatsApp), cancellation + automatic waitlist, booking chat, staff panel (queue, today's patients, doctor agendas, capacity and billing-recovery reports), resilient handoff to the clinical record, multi-site engine (data packs, languages, installer wizard, pluggable per-country connectors).
-- **Prototyped, entering review:** scan-to-register (ID + insurance credential), voice intake, deterministic-floor AI triage, structured visit summaries (SOAP note + ranked differential + draft orders), checkbox-based order submission.
+- **Live:** service/doctor search, online booking with held slots, AI-read referral orders (handwriting included), pre-consult AI interview with a triage colour and deterministic red-flag rules (switched on doctor by doctor), rejection-with-next-step (never a dead end), patient accounts, insurance lookup from the national registry, day-before reminders (email + WhatsApp), cancellation + automatic waitlist, booking chat, staff panel (queue, today's patients, doctor agendas, capacity and billing-recovery reports), handoff to the clinical record (by browser extension at Pinamar; the server push with retries is built and switched off there), multi-site engine (data packs, languages, installer wizard, pluggable per-country connectors).
+- **Prototyped, entering review:** scan-to-register (ID + insurance credential), voice intake, structured visit summaries (SOAP note + ranked differential + draft orders), checkbox-based order submission.
 - **Planned, not started:** clinical-history summary (auto-charted trends from years of history), additional regional connectors (identity, coverage and record systems beyond Argentina).
 
 Treat "Live" as fact and "Prototyped"/"Planned" as roadmap intent, not shipped behavior.

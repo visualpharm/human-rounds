@@ -3,101 +3,85 @@
   "project": "Human Rounds — Docs Screenshots",
   "project_id": "43682d74-2f4d-40c8-b069-65bb2de470a2",
   "shots": {
-    "pre-consult-interview.png": {
-      "file": "Pre-consult interview (EN).dc.html",
-      "etag": "1794751325600100",
-      "window": "14in",
-      "css_px": "907x589",
-      "png_px": "1814x1178",
-      "captured": "2026-11-15"
-    },
-    "pre-consult-interview-es.png": {
-      "file": "Pre-consult interview.dc.html",
-      "etag": "1785747554333599",
-      "window": "14in",
-      "css_px": "907x589",
-      "png_px": "1814x1178",
-      "captured": "2026-08-03"
-    },
     "booking.png": {
       "file": "Booking (EN).dc.html",
-      "etag": "1794751672951469",
+      "etag": "1797074673956330",
       "window": "14in",
       "css_px": "907x589",
       "png_px": "1814x1178",
-      "captured": "2026-11-15"
+      "captured": "2026-12-12"
     },
     "booking-es.png": {
       "file": "Booking.dc.html",
-      "etag": "1785747986136837",
+      "etag": "1797074673956330",
       "window": "14in",
       "css_px": "907x589",
       "png_px": "1814x1178",
-      "captured": "2026-08-03"
+      "captured": "2026-12-12"
     },
     "referral-orders.png": {
       "file": "Referral orders (EN).dc.html",
-      "etag": "1794751672951469",
+      "etag": "1797074349007896",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-11-15"
+      "captured": "2026-12-12"
     },
     "referral-orders-es.png": {
       "file": "Referral orders.dc.html",
-      "etag": "1785747986136837",
+      "etag": "1797074702678032",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-08-03"
+      "captured": "2026-12-12"
     },
     "health-record-handoff.png": {
       "file": "Health record handoff (EN).dc.html",
-      "etag": "1794751325600100",
+      "etag": "1797074673956330",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-11-15"
+      "captured": "2026-12-12"
     },
     "health-record-handoff-es.png": {
       "file": "Health record handoff.dc.html",
-      "etag": "1785747986136837",
+      "etag": "1797074673956330",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-08-03"
+      "captured": "2026-12-12"
     },
     "scan-to-register.png": {
       "file": "Scan to register (EN).dc.html",
-      "etag": "1794751709360037",
+      "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-11-15"
+      "captured": "2026-12-12"
     },
     "scan-to-register-es.png": {
       "file": "Scan to register.dc.html",
-      "etag": "1785748193730783",
+      "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-08-03"
+      "captured": "2026-12-12"
     },
     "prepared-clinician.png": {
       "file": "Prepared clinician (EN).dc.html",
-      "etag": "1794751709360037",
+      "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-11-15"
+      "captured": "2026-12-12"
     },
     "prepared-clinician-es.png": {
       "file": "Prepared clinician.dc.html",
-      "etag": "1785748267774668",
+      "etag": "1797074425258859",
       "window": "16in",
       "css_px": "1025x670",
       "png_px": "2050x1340",
-      "captured": "2026-08-03"
+      "captured": "2026-12-12"
     },
     "../clinical-summary-concept.png": {
       "project_id": "8c286ddb-3fb5-49dd-aac6-220d3a1d791b",
