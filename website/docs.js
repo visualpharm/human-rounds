@@ -107,7 +107,7 @@
         body:
           steps([
             ['step-scan', 'Scan.', 'A poster with the doctor’s QR hangs at the door. The same link comes with the booking confirmation.'],
-            ['step-question', 'One question at a time.', 'Each screen asks one thing and offers picture cards for the usual answers.'],
+            ['step-question', 'One question at a time.', 'Each screen asks one thing; the usual answers are one tap away.'],
             ['step-voice', 'Or say it.', 'Any answer can be typed or dictated instead.'],
             ['step-doctor', 'The doctor reads first.', 'A triage colour and a short summary wait in the doctor’s list for that appointment.']
           ]) +
@@ -431,7 +431,7 @@
         body:
           steps([
             ['step-scan', 'Escanear.', 'En la puerta hay un cartel con el QR del médico. El mismo enlace llega con la confirmación del turno.'],
-            ['step-question', 'De a una pregunta.', 'Cada pantalla pregunta una sola cosa y ofrece tarjetas con dibujos para las respuestas más comunes.'],
+            ['step-question', 'De a una pregunta.', 'Cada pantalla pregunta una sola cosa; las respuestas más comunes están a un toque.'],
             ['step-voice', 'O decirlo.', 'Cualquier respuesta se puede escribir o dictar.'],
             ['step-doctor', 'El médico lee antes.', 'Un color de triage y un resumen corto esperan en la lista del médico para ese turno.']
           ]) +
