@@ -39,8 +39,10 @@
 
 .conn-country { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--rd-ink, #1a1714); }
 .conn-country[hidden] { display: none; }
-.conn-select-wrap { position: relative; display: inline-flex; align-items: center; }
-.conn-flag { position: absolute; left: 0; width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
+/* A plain box, not a flex row: the flag lies over the select's left padding. */
+.conn-select-wrap { position: relative; display: inline-block; }
+.conn-select-wrap > .conn-country-select { display: block; }
+.conn-flag { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
 .conn-country-select {
   appearance: none;
   /* Sits on the tab bar's line, the height of a tab, as wide as its text. */
@@ -98,6 +100,8 @@
     padding: 16px 0;
     border-top: 1px solid var(--line);
   }
+  /* The tab bar already draws a line above the first row. */
+  .conn-table tbody tr:first-child { border-top: 0; }
   .conn-table tbody th, .conn-table tbody td { padding: 0; border: 0; }
   .conn-name { grid-column: 1; width: auto; }
   .conn-name-wrap { gap: 12px; }

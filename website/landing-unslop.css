@@ -53,23 +53,30 @@ body.lu .hero-links{column-gap:28px}
 body.lu .hero-links-quiet{display:inline-flex;flex-wrap:nowrap;align-items:center;column-gap:inherit;white-space:nowrap}
 body.lu .hero-link-quiet{display:inline-flex;align-items:center;min-height:48px;font-size:18px;font-weight:400;color:#000}
 body.lu .hero-shots{margin:0}
-body.lu .hero-shot{border:0;border-radius:24px;background:var(--paper-deep);box-shadow:none;overflow:hidden}
-body.lu .hero-shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-/* hero slides: three illustrations stacked in one grid cell, so the block
-   keeps one height while they cross-fade */
-body.lu .hero-slides .hero-shot{display:grid}
-body.lu .hero-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-body.lu .hero-slide.is-active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+/* hero slides: the pictures stand on the page itself, no card behind them;
+   their margin is drawn into the picture (scripts/hero-slides.mjs) */
+body.lu .hero-shot{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+body.lu .hero-slide{margin:0;min-width:0}
 body.lu .hero-slide svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
-body.lu .hero-dots{display:flex;justify-content:center;gap:4px;margin-top:12px}
-body.lu .hero-dot{appearance:none;border:0;background:none;padding:0;width:28px;height:28px;display:grid;place-items:center;cursor:pointer}
+body.lu .hero-slide figcaption{margin:20px auto 0;padding-inline:var(--inset);max-width:52em;text-align:center;font-size:18px;line-height:28px;color:#000;text-wrap:pretty}
+
+/* carousel (lib/carousel.js): one slide per screen, swipe, arrows, dots, keys */
+body.lu .carousel-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.lu .carousel-track::-webkit-scrollbar{display:none}
+body.lu .carousel-track>[data-carousel-slide]{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+body.lu .carousel-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px}
+body.lu .carousel-arrow{appearance:none;border:0;padding:0;width:48px;height:48px;border-radius:50%;background:var(--paper-deep);color:#000;display:grid;place-items:center;cursor:pointer}
+body.lu .carousel-arrow::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+body.lu [data-carousel-prev]{--arrow:url(/web/icons/chevron-left.svg?v=1213)}
+body.lu [data-carousel-next]{--arrow:url(/web/icons/chevron-right.svg?v=1213)}
+body.lu .carousel-arrow:hover{background:#e4e1d8}
+body.lu .carousel-arrow:focus-visible{outline:2px solid #000;outline-offset:2px}
+body.lu .carousel-dots{display:flex;justify-content:center;gap:4px}
+body.lu .hero-dot{appearance:none;border:0;background:none;padding:0;width:28px;height:48px;display:grid;place-items:center;cursor:pointer}
 body.lu .hero-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#000;opacity:.22;transition:opacity .2s}
 body.lu .hero-dot:hover::before{opacity:.5}
 body.lu .hero-dot[aria-current="true"]::before{opacity:1}
 body.lu .hero-dot:focus-visible{outline:2px solid #000;outline-offset:-4px;border-radius:50%}
-@media(prefers-reduced-motion:reduce){
-  body.lu .hero-slide,body.lu .hero-slide.is-active{transition:none}
-}
 
 /* what it does */
 body.lu .system-section{background:transparent;padding-block:56px}
@@ -105,6 +112,8 @@ body.lu .conn-what{line-height:28px;max-width:none}
 }
 @media(max-width:760px){
   body.lu .conn-table tr{border-top:1px solid var(--line)}
+  /* The tab bar's own line sits right above the first row: one line, not two. */
+  body.lu .conn-table tbody tr:first-child{border-top:0}
   body.lu .conn-name-wrap{font-weight:500}
   body.lu .conn-what{color:var(--muted)}
   body.lu .conn-name{white-space:normal}
@@ -172,15 +181,16 @@ body.lu .updates-item p{font-size:18px;line-height:28px;margin:0}
 body.lu .updates-item b{font-weight:600}
 body.lu .updates-item a{text-decoration-color:var(--lu-underline)}
 
-/* who this is for: one grey panel, white cards inside */
+/* who this is for: grey cards straight on the page, no panel around them */
 body.lu .invitations-section{background:transparent;padding-block:56px}
-body.lu .invitations-section>.public-wrap{background:var(--paper-deep);border-radius:24px;padding:72px var(--inset) 80px}
 body.lu .invitations-section .section-intro{padding-inline:0}
 body.lu .invite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;background:transparent;border:0;border-radius:0;overflow:visible}
-body.lu .invite-card{background:#fff;border:0;border-radius:8px;padding:28px 26px 32px;gap:12px}
+body.lu .invite-card{background:var(--paper-deep);border:0;border-radius:16px;padding:28px 26px 32px;gap:12px}
 body.lu .invite-card h3{font-size:21px;line-height:24px;max-width:none}
 body.lu .invite-card p,body.lu .invite-facts li{font-size:18px;line-height:28px;color:#000;margin:0}
-body.lu .invite-facts li{font-size:16px;line-height:24px;color:rgba(0,0,0,.7);padding-left:16px;text-wrap:wrap}
+/* the fact under a card reads as one more sentence, not a small grey note */
+body.lu .invite-facts li{padding-left:0;text-wrap:pretty}
+body.lu .invite-facts li::before{content:none}
 body.lu .invite-links{margin-top:auto;padding-top:12px;gap:8px 28px;align-items:center}
 body.lu .invite-links a{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;border-radius:0;font-size:18px;line-height:32px;font-weight:400;color:#000}
 body.lu .invitations-section .invite-card:first-child .invite-links a:first-child{padding:8px 28px;border:1px solid #000;border-radius:999px;text-decoration:none}
@@ -221,6 +231,11 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
 }
 @media(max-width:900px){
   body.lu{--inset:0px}
+  /* the pictures run edge to edge of the screen; the caption keeps the text column.
+     100vw counts a classic scrollbar, so the page clips that sliver sideways */
+  html:has(body.lu),body.lu{overflow-x:clip}
+  body.lu .hero-shots{margin-inline:calc(50% - 50vw)}
+  body.lu .hero-slide figcaption{padding-inline:32px;text-align:left}
   body.lu h1{font-size:48px;line-height:48px;letter-spacing:-1.2px}
   body.lu h2,body.lu .stories-title{font-size:40px;line-height:44px;letter-spacing:-1px}
   body.lu .kanban{grid-template-columns:1fr}
@@ -230,8 +245,6 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
   body.lu .pitch-section{padding:72px 0 40px}
   body.lu .stories-block{padding-top:72px}
   body.lu .updates-item{grid-template-columns:1fr;gap:4px}
-  body.lu .invitations-section>.public-wrap{padding:48px 24px 32px}
-  body.lu .invitations-section>.public-wrap .section-intro{padding-inline:0}
   body.lu .contact-section{padding:72px 32px}
   body.lu .band--dark{padding:40px 0 48px}
   body.lu .band--dark .market-section{padding-inline:0}
@@ -244,13 +257,12 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
   body.lu .hero{padding-top:24px}
   body.lu .hero-links{gap:12px 24px;margin-bottom:40px}
   body.lu .hero-links .btn{padding-inline:20px}
-  body.lu .hero-shot{border-radius:16px}
   body.lu .system-flow--tiles,body.lu .roadmap-stories,body.lu .invite-grid{grid-template-columns:1fr}
   body.lu .system-section,body.lu .roadmap-section,body.lu .updates-section,body.lu .invitations-section{padding-block:40px}
-  body.lu .invitations-section>.public-wrap{border-radius:16px;width:calc(100% - 32px);padding:40px 12px 12px}
-  body.lu .invitations-section>.public-wrap .section-intro{padding-inline:12px}
   body.lu .band--dark{border-radius:16px}
   body.lu .contact-section{border-radius:16px;padding:56px 24px;margin-top:40px}
+  /* stacked contacts share one width */
+  body.lu .contact-links{display:grid;grid-template-columns:1fr}
   body.lu .contact-links a{width:100%;justify-content:flex-start}
   body.lu .public-footer__inner{width:calc(100% - 48px)}
 }

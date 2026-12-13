@@ -80,8 +80,13 @@
         "display:flex;align-items:center;justify-content:center;transition:background .12s;-webkit-tap-highlight-color:transparent;}" +
       ".pz-btn:hover{background:rgba(255,255,255,.26);}" +
       ".pz-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}" +
-      ".pz-close{top:14px;right:14px;width:46px;height:46px;font-size:24px;line-height:1;}" +
-      ".pz-prev,.pz-next{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:26px;}" +
+      // Icons8 glyphs (ios11) painted in the button's colour through a mask.
+      ".pz-btn::before{content:'';width:22px;height:22px;background:currentColor;" +
+        "-webkit-mask:var(--pz-icon) center/contain no-repeat;mask:var(--pz-icon) center/contain no-repeat;}" +
+      ".pz-close{--pz-icon:url(/web/icons/delete-sign.svg?v=1213);top:14px;right:14px;width:46px;height:46px;}" +
+      ".pz-close::before{width:18px;height:18px;}" +
+      ".pz-prev{--pz-icon:url(/web/icons/chevron-left.svg?v=1213);}.pz-next{--pz-icon:url(/web/icons/chevron-right.svg?v=1213);}" +
+      ".pz-prev,.pz-next{top:50%;transform:translateY(-50%);width:52px;height:52px;}" +
       ".pz-prev{left:10px;} .pz-next{right:10px;}" +
       ".pz-counter{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:rgba(255,255,255,.8);" +
         "font:500 13px/1 system-ui,sans-serif;pointer-events:none;}" +
@@ -104,9 +109,9 @@
       '<div class="pz-stage">' +
         '<img class="pz-img" alt="">' +
       "</div>" +
-      '<button type="button" class="pz-btn pz-close" aria-label="Close">×</button>' +
-      '<button type="button" class="pz-btn pz-prev" aria-label="Previous photo">‹</button>' +
-      '<button type="button" class="pz-btn pz-next" aria-label="Next photo">›</button>' +
+      '<button type="button" class="pz-btn pz-close" aria-label="Close"></button>' +
+      '<button type="button" class="pz-btn pz-prev" aria-label="Previous photo"></button>' +
+      '<button type="button" class="pz-btn pz-next" aria-label="Next photo"></button>' +
       '<div class="pz-counter"></div>';
     doc.body.appendChild(overlay);
 

@@ -86,12 +86,12 @@
 
       index: {
         title: 'Human Rounds documentation',
-        lead: 'Human Rounds is an AI-native medical platform for hospitals and clinics. AI does the repetitive work around a visit — interviewing, reading paper, summarising, filing — and the care team decides. It runs today at Hospital de Pinamar, Argentina.',
+        lead: 'Human Rounds is a medical platform built around AI for hospitals, clinics and health centres, public and private. The AI does the repetitive work around a visit, such as the patient interview, reading paper orders and filing, and the care team makes the decisions. It is running today at Hospital de Pinamar, Argentina.',
         body:
           '<h2>How one visit runs</h2>' +
           steps([
             ['visit-before', 'Before.', 'The patient books on the site, on WhatsApp or at the desk, and the AI reads the photo of the referral order.'],
-            ['visit-door', 'At the door.', 'Reception registers the patient. Scanning the ID at the desk instead of typing it is a prototype.'],
+            ['visit-door', 'At the door.', 'Reception registers the patient by typing the ID number, and scanning the ID at the desk instead is a prototype.'],
             ['visit-room', 'In the room.', 'The clinician opens the day’s list of patients, with a triage colour from the interview and a summary of the record prepared ahead of the visit.'],
             ['visit-after', 'After.', 'The appointment goes into the health record: pushed by the server and retried on its own, or loaded in one click by a browser extension where the record system gives a server no way in.']
           ]) +
@@ -100,7 +100,7 @@
           '<p>Also in the product: ten interface languages, a patient account that keeps appointments and study results in one place, and an MCP server so a patient’s own AI assistant can book for them.</p>' +
           '<h2>What it is not</h2>' +
           '<p>It is <b>not a diagnosis engine</b>. Every AI output is a proposal a person approves, rejects or edits, and the existing medical record stays the source of truth. Triage rules can escalate a patient, never downgrade one.</p>' +
-          '<p>It is <b>not measured yet</b>. Nothing here claims a change in waiting times, absenteeism or cost — the platform has not run long enough anywhere to have that data.</p>' +
+          '<p>It is <b>not measured yet</b>. Nothing here claims a change in waiting times, absenteeism or cost, because the platform has not run long enough anywhere to have that data.</p>' +
           '<h2>Try it or run it</h2>' +
           '<p>The <a href="https://demo.humanrounds.org/?lang=en">live demo</a> is a full installation of a fictional town, rebuilt every day. To put it on your own machine, start with <a href="/docs/install">Install</a>. Documentation and roadmap are on <a href="https://github.com/visualpharm/human-rounds" rel="noopener">GitHub</a> under Apache-2.0; the application code is AGPL-3.0 and is published there module by module, after privacy and security review.</p>'
       },
@@ -126,15 +126,15 @@
             '<li><b>The doctor’s confirmation makes the paper.</b> When the interview ends in a prescription or an order, the doctor confirms it and the printable document is ready.</li>' +
           '</ul>' +
           '<h2>Where the model is not trusted</h2>' +
-          '<p>Red-flag rules are <b>deterministic code, not a prompt</b>. Certain answers raise the triage level no matter what the model concluded. The model may raise a patient’s urgency; it may never lower it below what the rules set.</p>' +
+          '<p>Red-flag rules are <b>deterministic code</b> outside the model’s instructions. Certain answers raise the triage level no matter what the model concluded. The model may raise a patient’s urgency; it may never lower it below what the rules set.</p>' +
           '<p>The doctor sees the raw answers next to the summary, so a wrong summary is visibly wrong rather than quietly wrong.</p>' +
           '<h2>Editing what it asks</h2>' +
-          '<p>The instructions behind the interview — the questions it asks, the order and the prescription it drafts — are <b>editable from the staff panel</b>, under AI instructions.</p>'
+          '<p>Staff can edit the instructions behind the interview in the staff panel, under AI instructions. They set the questions it asks and the order and prescription it drafts.</p>'
       },
 
       'referral-orders': {
         title: 'Referral orders read by AI',
-        lead: 'A patient photographs the paper referral. The AI reads it — handwriting included — and proposes the specialty, the doctor and a slot. Staff approve or reject in one click.',
+        lead: 'A patient photographs the paper referral, and the AI reads it, handwriting included, and proposes the specialty, the doctor and a time. Staff approve or reject the proposal with one click.',
         status: 'Live. Needs an AI key; without one the request still arrives with its photo, and staff read the order themselves.',
         body:
           shot('referral-orders.png', 'The staff queue of referral orders read by AI',
@@ -147,8 +147,8 @@
             '<li>Whether it is <b>signed and stamped</b>.</li>' +
           '</ul>' +
           '<h2>What staff see</h2>' +
-          '<p>Every request arrives with a plain-language reading — <b>looks right</b> or <b>doubtful</b> — plus the fields the AI extracted and the photo it read them from. Staff never have to open a separate viewer to check a value.</p>' +
-          '<p>It is <b>one reading, not a jury</b>: a single pass of one model. Its instructions are editable from the panel, and the whole queue can be worked in bulk when the readings agree.</p>' +
+          '<p>Every request arrives with a plain-language verdict, <b>looks right</b> or <b>doubtful</b>, along with the fields the AI extracted and the photo it read them from. Staff never have to open a separate viewer to check a value.</p>' +
+          '<p>Each order gets <b>one reading</b>, a single pass of one model. Its instructions are editable from the panel, and the whole queue can be worked in bulk when the readings agree.</p>' +
           '<h2>A rejection carries the next step</h2>' +
           '<p>The patient never gets a bare error. An expired order comes back with what to do about it; a wrong specialty comes back with a link to the right one; an unreadable photo comes back with a link to upload another. The rejection reasons are a <b>curated list</b>, so the answer is the same wherever it comes from.</p>'
       },
@@ -163,13 +163,13 @@
           '<h2>What the summary carries</h2>' +
           '<ul>' +
             '<li><b>The reason</b>, taken from the pre-consult interview, in the patient’s words.</li>' +
-            '<li><b>Relevant history</b> — the conditions that matter for today’s complaint, not the whole file.</li>' +
+            '<li><b>Relevant history</b>: the conditions that matter for today’s complaint.</li>' +
             '<li><b>Current medication.</b></li>' +
             '<li><b>Trends</b>, where there are repeated measurements to plot.</li>' +
             '<li><b>The last visit</b> and what changed at it.</li>' +
           '</ul>' +
           '<h2>Where it comes from</h2>' +
-          '<p>The summary is assembled from what the installation holds on the patient plus the pre-consult interview, and it is <b>prepared ahead of the visit</b>, up to a day and a half before, not while the clinician waits. Numeric trends are extracted by code, not by the model, so a chart cannot show a number nobody recorded.</p>' +
+          '<p>The summary is assembled from what the installation holds on the patient plus the pre-consult interview, and it is <b>prepared ahead of the visit</b>, up to a day and a half before, so the clinician does not wait for it. Numeric trends are extracted by code without the model, so a chart cannot show a number nobody recorded.</p>' +
           '<h2>It is a draft</h2>' +
           '<p>The summary is labelled as AI-written on the screen where it is read. The underlying record is one click away, and the clinician’s own note is what gets filed.</p>'
       },
@@ -183,12 +183,12 @@
                'The document is read at the desk; the fields land in the health record without retyping.') +
           '<h2>What it reads</h2>' +
           '<ul>' +
-            '<li><b>The national ID barcode</b> — document number, sex and date of birth are reliable; accented names are best-effort, because the barcode is plain ASCII.</li>' +
-            '<li><b>The insurance credential QR</b>, which each provider designs differently.</li>' +
-            '<li><b>A photo instead of a live camera</b>, when the phone or the network will not cooperate. If the barcode will not decode, a vision model reads the card image.</li>' +
+            '<li>The national ID barcode. Its document number, sex and date of birth are reliable, while accented names come out approximate, because the barcode is plain ASCII.</li>' +
+            '<li>The insurance credential QR, which each provider designs differently.</li>' +
+            '<li>A photo of the card, when the phone camera or the network does not work. If the barcode in the photo does not decode, a vision model reads the card image.</li>' +
           '</ul>' +
           '<h2>Learning an unknown credential</h2>' +
-          '<p>An unrecognised QR goes through four stages, and <b>the model is the last one, not the first</b>: known providers, then rules learned from earlier scans, then a structural reading of the raw fields, and only then a model call. Whatever the model works out is saved as a rule, so the next patient with that card parses instantly and for free.</p>' +
+          '<p>An unrecognised QR goes through four stages, and <b>the model is only the last one</b>: known providers, then rules learned from earlier scans, then a structural reading of the raw fields, and only then a model call. Whatever the model works out is saved as a rule, so the next patient with that card parses instantly and for free.</p>' +
           '<h2>Patients can register themselves</h2>' +
           '<p>The same reader runs on the patient’s own phone, which focuses on a dense barcode far better than a desk webcam. A self-registration lands in a queue at the desk, where reception confirms it into the health record.</p>' +
           '<p>This desk reader is separate from the sign-up by ID photo described in <a href="/docs/booking-and-queue">Booking</a>, which is part of the product.</p>'
@@ -202,7 +202,7 @@
           shot('health-record-handoff.png', 'The health-record queue showing retries in progress',
                'The queue drains itself. Nobody re-enters an appointment because a system was down.') +
           '<h2>Nothing breaks because of an integration</h2>' +
-          '<p>The rule is that <b>local state is committed first</b>. Staff approve; the appointment exists; the handoff is a background job. A failed push is a queue entry with a retry time, not an error the front desk has to understand.</p>' +
+          '<p>The rule is that <b>local state is committed first</b>. Once staff approve, the appointment exists, and the handoff runs as a background job. A failed push becomes a queue entry with a retry time, so the front desk never sees an error it has to interpret.</p>' +
           '<p>The same rule covers email and messaging: a missing key means a notification is skipped, never that a booking fails.</p>' +
           '<h2>The browser extension</h2>' +
           '<p>Some record systems give a server nothing to write to. For those, an extension in the staff browser takes the approved appointments from Human Rounds and loads each one into the record system’s own screen, under the staff member’s own session. Hospital de Pinamar works this way.</p>' +
@@ -220,16 +220,16 @@
           shot('booking.png', 'The patient picking an appointment slot', '') +
           '<h2>Finding the service</h2>' +
           '<p>The patient types what they are looking for, and the search answers from the first letters, across the hospital and every health centre at once. It matches on word roots, so <i>cardio</i> finds cardiology and <i>traumato</i> finds traumatology, and it searches specialties, service names and the professionals themselves.</p>' +
-          '<p>What it never does is invent an option. A service that is attended first-come-first-served is labelled as such and leads to its opening hours, not to a calendar. A service the installation does not offer says so and points at the ones it does.</p>' +
+          '<p>What it never does is invent an option. A service that is attended first-come-first-served is labelled as such and leads to its opening hours instead of a calendar. A service the installation does not offer says so and points at the ones it does.</p>' +
           '<h2>Being offered a time</h2>' +
           '<ul>' +
             '<li><b>The slots are real.</b> They come from the professional’s own agenda, minus what is already taken, minus that day’s closures. Nothing is offered that the desk would then have to undo.</li>' +
             '<li><b>Nearest first, grouped by day.</b> The patient sees the first date that exists and can walk forward from it.</li>' +
             '<li><b>A chosen slot is held</b> while they finish: three minutes for a signed-in patient, ten for someone who still has to sign in. Two people cannot take the same time, and an abandoned booking releases the slot on its own.</li>' +
-            '<li><b>The first appointment shown is the first one, not the only one.</b> Every band that promises a time leads to a flow that can actually give it.</li>' +
+            '<li><b>The first appointment shown is the earliest one, and the others follow it.</b> Every band that promises a time leads to a flow that can actually give it.</li>' +
           '</ul>' +
           '<h2>Three doors, one appointment</h2>' +
-          '<p>A patient can book <b>on the site</b>, <b>in the chat</b> on the corner of the page, or <b>on WhatsApp</b> — the assistant asks the same questions and produces the same request. The chat needs an AI key and WhatsApp needs its connector; a door that is not connected is not shown. A conversation that starts on WhatsApp can be tied to the account already logged in on the site with a short code, so nobody dictates their ID number twice.</p>' +
+          '<p>A patient can book <b>on the site</b>, <b>in the chat</b> on the corner of the page, or <b>on WhatsApp</b>. In each case the assistant asks the same questions and produces the same request. The chat needs an AI key and WhatsApp needs its connector; a door that is not connected is not shown. A conversation that starts on WhatsApp can be tied to the account already logged in on the site with a short code, so nobody dictates their ID number twice.</p>' +
           '<p>A patient’s own AI assistant can book too, through an MCP server, with a token the patient issues from their account.</p>' +
           '<p>Whichever door it came through, identity comes from the session, never from what the message says. Somebody who writes “I am booking for my mother” has to be logged in as the person who is allowed to.</p>' +
           '<h2>The account</h2>' +
@@ -237,57 +237,57 @@
           '<h2>Before the visit</h2>' +
           '<ul>' +
             '<li><b>A confirmation the moment it is booked</b>, with the address of that particular centre, the date in words, and what to bring.</li>' +
-            '<li><b>Preparation instructions per service</b> — fasting, previous studies, arriving earlier — written once against the service, so they are the same on the site, in the email and at the desk.</li>' +
+            '<li>Each service has its own preparation instructions, such as fasting, previous studies or arriving earlier. They are written once for the service, so the site, the email and the desk say the same thing.</li>' +
             '<li><b>A reminder the day before</b>, by email, and on WhatsApp where it is connected, that asks a yes-or-no question. Answering confirms it or cancels it; nothing else is required of the patient.</li>' +
           '</ul>' +
           '<h2>Cancelling, and the waitlist</h2>' +
           '<p>A patient can cancel from the email, from the reminder, or from their own account. A freed slot does not sit there: the next person on the waitlist for that service is offered it automatically, and the offer expires so it moves on to the next person if nobody takes it.</p>' +
           '<p>Waitlists exist because the honest answer to “nothing until October” is not to send the patient away. They register once and get told when something opens.</p>' +
           '<h2>When the answer is no</h2>' +
-          '<p>A refusal always carries the next concrete step, and the step is a link, not a homepage. An order that cannot be read gets the instruction to photograph it again with the parts that were missing named. A service with no availability gets the waitlist and the nearest centre that has one. A patient who already holds the maximum number of appointments gets shown the one they hold, with the option to move it.</p>' +
+          '<p>A refusal always carries the next concrete step as a link to the right page. An order that cannot be read gets the instruction to photograph it again with the parts that were missing named. A service with no availability gets the waitlist and the nearest centre that has one. A patient who already holds the maximum number of appointments gets shown the one they hold, with the option to move it.</p>' +
           '<h2>Two rules worth knowing</h2>' +
           '<p><b>Walk-in services offer appointments only for the same day.</b> If a service is first-come-first-served, no screen promises it a time on any other day.</p>' +
           '<p><b>How many appointments a patient may hold at once is a number</b>, resolved per doctor, then per service, then per installation. Kinesiology ships at ten because a course of treatment is ten sessions; most services ship at one. It applies to what the patient books themselves, never to what the front desk books for them.</p>'
       },
 
       'staff-panel': {
-        title: 'The desk and the panel',
-        lead: 'One list holds everything patients have asked for. The panel is where the decisions get made — the AI only arrives at them prepared.',
+        title: 'The reception desk and the staff panel',
+        lead: 'Everything patients ask for arrives in one list in the staff panel. The AI reads each request first, and the staff make every decision.',
         status: 'Live at the Pinamar installation.',
         body:
           '<h2>Requests</h2>' +
           shot('referral-orders.png', 'The Requests list, with the AI’s reading of each referral order') +
           '<p>Every request lands in one list, oldest first, with the AI’s reading of the referral order already attached: what study it asks for, which specialty it belongs to, whether the professional’s signature and licence are there. The person at the desk approves, rejects, or edits and then approves.</p>' +
-          '<p>Approving does three things at once — it books the appointment, hands it to the health record, and emails the patient. If the health record is down, the booking and the email still happen and the handoff waits its turn. Detail: <a href="/docs/health-record-handoff">Health-record handoff</a>.</p>' +
-          '<p>Rejecting picks a reason from a short curated list rather than typing free text, because the reason is what the patient reads, and it is what turns into the instruction for fixing it. The list is edited in the panel when a new reason turns out to be real.</p>' +
+          '<p>Approving a request books the appointment, sends it to the health record and emails the patient. If the health record is down, the booking and the email still happen, and the record receives the appointment later. Detail: <a href="/docs/health-record-handoff">Health-record handoff</a>.</p>' +
+          '<p>To reject a request, staff pick a reason from a short list. The patient reads that reason, and it tells them what to fix, so it comes from the list and is never typed by hand. When a new reason comes up often, an administrator adds it to the list in the panel.</p>' +
           '<h2>Today’s patients</h2>' +
-          '<p>The day in one screen: who is coming, at what time, to which professional, with what coverage, and whether they answered the reminder. Anyone who arrives without an appointment is added here, so the list matches the waiting room rather than the calendar.</p>' +
+          '<p>This screen shows the day: who is coming, at what time, to which professional, with what coverage, and whether they answered the reminder. Staff add anyone who arrives without an appointment, so the list matches the people in the waiting room.</p>' +
           '<h2>Agendas and the calendar</h2>' +
           '<ul>' +
-            '<li><b>Each professional has an agenda</b>: days, hours, appointment length, which centre, which services.</li>' +
-            '<li><b>Exceptions are first-class</b> — a holiday, a training day, an afternoon that runs elsewhere. The patient site stops offering those times the moment they are entered.</li>' +
-            '<li><b>The calendar reflects the real one.</b> What the desk sees and what the patient can take are the same data, not two systems kept in sync by hand.</li>' +
-            '<li><b>A professional who leaves is disabled, never deleted</b>, whenever they have appointments — the history has to stay readable.</li>' +
+            '<li>Each professional has an agenda with days, hours, appointment length, centre and services.</li>' +
+            '<li>Staff can enter exceptions to an agenda, such as a holiday, a training day or an afternoon in another centre. The patient site stops offering those times as soon as they are entered.</li>' +
+            '<li>The desk and the patients see the same calendar, so nobody has to copy appointments between two systems.</li>' +
+            '<li>A professional who leaves and has appointments on record is disabled, not deleted, so their history stays readable.</li>' +
           '</ul>' +
           '<h2>Who sees what</h2>' +
-          '<p>The product ships with these roles, and a new endpoint is closed to all of them until it is deliberately opened:</p>' +
+          '<p>The product ships with five roles, and a new endpoint is closed to all of them until it is deliberately opened:</p>' +
           '<ul>' +
-            '<li><b>Administrator</b> — everything, including users, services and settings.</li>' +
-            '<li><b>Front desk</b> — requests, today’s patients, booking on someone’s behalf.</li>' +
-            '<li><b>Schedule manager</b> — agendas, exceptions and closed days.</li>' +
-            '<li><b>Professional</b> — their own agenda and their own patients, with the pre-consult interview and the record summary.</li>' +
-            '<li><b>Reports</b> — the numbers, and nothing identifying beyond what a report needs.</li>' +
+            '<li>An administrator sees everything, including users, services and settings.</li>' +
+            '<li>The front desk handles requests and today’s patients, and books appointments on a patient’s behalf.</li>' +
+            '<li>A schedule manager edits agendas, exceptions and closed days.</li>' +
+            '<li>A professional sees their own agenda and patients, with the pre-consult interview and the record summary.</li>' +
+            '<li>A reports user sees the numbers and no identifying data beyond what a report needs.</li>' +
           '</ul>' +
-          '<p>An installation adds its own roles on the Roles and permissions screen. Login is a password with, optionally, a second factor or a passkey; where a city portal signs staff in, as in Pinamar, the portal does it. Sessions are the only source of identity anywhere in the product.</p>' +
+          '<p>An installation adds its own roles on the Roles and permissions screen. Staff log in with a password and, optionally, a second factor or a passkey. Where a city portal signs staff in, as in Pinamar, the portal handles login. Sessions are the only source of identity anywhere in the product.</p>' +
           '<h2>Reports</h2>' +
-          '<p>Each report answers one question and says the answer in a sentence before it draws anything: how much of the offered capacity was actually used, who did not show up and on which services, and how much of the care given to insured patients was never billed back to their insurer.</p>' +
+          '<p>Each report answers one question in a sentence above its chart. The reports show how much of the offered capacity was used, who did not come and to which services, and how much care given to insured patients was never billed to their insurer.</p>' +
           '<h2>Settings and system health</h2>' +
-          '<p>Languages, location, the site’s own texts, the AI instructions and the API keys are edited from the panel, without a redeploy. Keys are shown as present or missing, never printed back. A status screen says which integrations are actually answering right now — the health record, the coverage registry, WhatsApp, email, the AI provider — so “it is not working” has an address before anyone opens a terminal.</p>'
+          '<p>Languages, location, the site’s own texts, the AI instructions and the API keys are edited in the panel, without a redeploy. The panel shows whether each key is present and never displays its value. A status screen shows which integrations are answering right now, including the health record, the coverage registry, WhatsApp, email and the AI provider.</p>'
       },
 
       install: {
         title: 'Install',
-        lead: 'One container and a Postgres database. No cache, no message broker. The first run opens a setup wizard that writes the installation’s own data package.',
+        lead: 'Human Rounds runs as one container next to a Postgres database and needs no cache or message broker. On the first run, a setup wizard writes the installation’s own data package.',
         body:
           '<h2>What you need</h2>' +
           '<ul>' +
@@ -301,7 +301,7 @@
           '<p><code>install.sh</code> checks Docker, creates <code>.env</code> from <code>.env.example</code>, starts the application and Postgres with Docker Compose, waits until both are healthy and prints the setup address. The same by hand:</p>' +
           '<pre><code>cp .env.example .env\ndocker compose up -d --build\n# then open http://localhost:7700/setup</code></pre>' +
           '<p>Logs: <code>docker compose logs -f app</code>. Stop: <code>docker compose down</code>.</p>' +
-          '<p>The <b>setup wizard</b> has seven steps — Welcome, Location, Data pack, Languages, Admin account, API keys (optional) and Done — and only writes to the database at the last one, so an abandoned setup leaves nothing behind.</p>' +
+          '<p>The <b>setup wizard</b> has seven steps: Welcome, Location, Data pack, Languages, Admin account, API keys (optional) and Done. It only writes to the database at the last one, so an abandoned setup leaves nothing behind.</p>' +
           '<h2>Without Docker</h2>' +
           '<pre><code>apt-get install poppler-utils ffmpeg postgresql-client tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng\npip install -r requirements.txt\nDATABASE_URL=postgresql://user:password@localhost/humanrounds TURNOS_ASGI=1 PORT=7700 python3 asgi_main.py</code></pre>' +
           '<p><code>poppler-utils</code> turns a referral order that arrives as a PDF into an image before the AI reads it, <code>ffmpeg</code> converts patients’ voice messages, <code>tesseract-ocr</code> reads text off uploaded documents, and <code>postgresql-client</code> takes the database dumps for backups. The schema is created on the first start.</p>' +
@@ -312,36 +312,36 @@
           '<h2>What runs in the background</h2>' +
           '<p>A job queue kept in the same Postgres does the work nobody triggers. By default it runs inside the web process; a busier installation starts it as a separate worker. The jobs: sending the day-before reminders, re-offering a freed slot to the waitlist, retrying appointments the health record refused, preparing record summaries ahead of the clinic, taking off-site backups, and watching whether the AI provider is answering. Each can be switched off with a setting, and each one failing degrades only itself.</p>' +
           '<h2>The data package</h2>' +
-          '<p>Everything specific to one town — centres, services, professionals, specialties, preparation instructions, the site’s own texts — lives in a <b>data package</b> layered over a country package and a global one. You only write what differs from the layer below. Upgrading the software does not touch it, and a second installation is a second package rather than a fork.</p>' +
+          '<p>Everything specific to one town, such as centres, services, professionals, specialties, preparation instructions and the site’s own texts, lives in a <b>data package</b> layered over a country package and a global one. You only write what differs from the layer below. Upgrading the software does not touch it, and a second installation gets its own package on the same code.</p>' +
           '<h2>Upgrading</h2>' +
           '<p>Pull and redeploy. The database migrates itself on boot, forward only, and refuses to run a migration twice. Your data package, your settings and your uploads are outside the image and survive the redeploy untouched. Take the database dump first anyway.</p>' +
           '<h2>Modules</h2>' +
-          '<p>Appointments are one module. The pre-consult interview is another. A module can be turned off in an installation that does not want it, and a new one plugs into the same platform core — the core owns the account, the session, the roles and the data package, and a module owns its own routes and screens.</p>' +
+          '<p>Appointments and the pre-consult interview are separate modules. An installation can turn off a module it does not need, and a new module plugs into the same platform core: the core owns the account, the session, the roles and the data package, and a module owns its own routes and screens.</p>' +
           '<h2>Configuration, and where it lives</h2>' +
-          '<p>The process needs only the database connection and its port from the environment. Everything the institution changes afterwards — languages, location, keys, the texts, the AI instructions — is edited from the panel and takes effect without a redeploy. Connectors are switched on from the command line; see <a href="/docs/connectors">Connectors</a>. Secrets are written, never read back: the panel reports a key as present or missing and nothing else.</p>'
+          '<p>The process needs only the database connection and its port from the environment. Everything the institution changes afterwards, including languages, location, keys, the texts and the AI instructions, is edited from the panel and takes effect without a redeploy. Connectors are switched on from the command line; see <a href="/docs/connectors">Connectors</a>. Secrets are written, never read back: the panel reports a key as present or missing and nothing else.</p>'
       },
 
       connectors: {
         title: 'Connectors',
-        lead: 'Identity, coverage, health records and messaging are different in every country. Each sits behind a small interface, so bringing a new country is a pull request instead of a fork — and running with none of them still gives you a working appointment system.',
+        lead: 'Identity, coverage, health records and messaging work differently in every country. Each sits behind a small interface, so adding a country means adding connectors to the project. With no connectors at all, Human Rounds still works as an appointment system.',
         body:
           '<h2>The eight things a connector can be</h2>' +
           '<ul>' +
-            '<li><b>Identity</b> — verifying a person against the national identity system.</li>' +
-            '<li><b>Coverage</b> — which insurer or public scheme a patient belongs to.</li>' +
-            '<li><b>The health record</b> — writing appointments into the institution’s record system.</li>' +
-            '<li><b>Clinical history</b> — reading what already exists about this patient, including archives that predate the current system.</li>' +
-            '<li><b>Professional registries</b> — confirming a licence number is real and active.</li>' +
-            '<li><b>Messaging</b> — the channel people in that country actually answer.</li>' +
-            '<li><b>External availability</b> — appointment slots that live in somebody else’s system.</li>' +
-            '<li><b>Email</b> — the provider that sends confirmations and reminders.</li>' +
+            '<li>An identity connector verifies a person against the national identity system.</li>' +
+            '<li>A coverage connector finds which insurer or public scheme a patient belongs to.</li>' +
+            '<li>A health-record connector writes appointments into the institution’s record system.</li>' +
+            '<li>A clinical-history connector reads what already exists about the patient, including archives older than the current system.</li>' +
+            '<li>A professional-registry connector confirms that a licence number is real and active.</li>' +
+            '<li>A messaging connector uses the channel people in that country actually answer.</li>' +
+            '<li>An availability connector shows appointment slots kept in another organisation’s system.</li>' +
+            '<li>An email connector sends confirmations and reminders through a mail provider.</li>' +
           '</ul>' +
           '<p>Argentina ships connectors for most of them. The health record has no default: an installation chooses its own. The clinical-history archives are stubs. Below are the four an institution usually turns on first, and exactly what it has to obtain to do it.</p>' +
           '<p>A connector is switched on from the command line, and <code>conn list</code> shows which ones are configured:</p>' +
           '<pre><code>python3 manage.py conn enable &lt;id&gt; --set KEY=value\npython3 manage.py conn list</code></pre>' +
           '<h2>Identity</h2>' +
           '<p>Lets a patient log in as themselves, verified against the national identity provider, instead of a password you have to reset by phone.</p>' +
-          '<p><b>What the institution needs:</b> to be registered with the national identity provider as a relying party, which for Argentina means the municipality’s own agreement with the registry, not ours. That registration returns a client identifier and a secret, and takes the callback address of your installation. Three values, and the login button appears.</p>' +
+          '<p><b>What the institution needs:</b> to be registered with the national identity provider as a relying party, which in Argentina is the municipality’s own agreement with the registry. That registration returns a client identifier and a secret, and takes the callback address of your installation. Once these three values are set, the login button appears.</p>' +
           '<p><b>Before you have it:</b> a test mode runs the entire login flow against synthetic identities with no network call, so the screens can be reviewed and demonstrated while the paperwork is in progress. <b>Without it:</b> password login stays on. The product will not let an installation end up with zero usable ways to log in.</p>' +
           '<h2>Coverage</h2>' +
           '<p>Answers “which insurer is this person in today” from the national registry, at the moment of registration and again at the moment of the appointment. It is what makes billing recovery possible, because the patient who says they have no coverage frequently does.</p>' +
@@ -349,12 +349,12 @@
           '<p><b>Without it:</b> the patient types their insurer and membership number by hand, as they do today at every desk.</p>' +
           '<h2>The health record</h2>' +
           '<p>Pushes each approved appointment into the institution’s clinical record system, so the visit exists where the clinician actually works and not only in Human Rounds.</p>' +
-          '<p><b>What the institution needs:</b> the address of its record-system instance, a service user and password created inside it, and the institution’s own identifier there. The professionals and specialties you offer have to exist on that side too — that mapping is the real work, and it is done once.</p>' +
+          '<p><b>What the institution needs:</b> the address of its record-system instance, a service user and password created inside it, and the institution’s own identifier there. The professionals and specialties you offer have to exist on that side too. Matching them is most of the work, and it is done once.</p>' +
           '<p><b>Without it, or when it is down:</b> approving still books the appointment and still emails the patient. The write is queued and retried on its own every few minutes, and a record system that is refusing is not hammered. Nothing a patient or a receptionist does is ever blocked by the record system being unavailable. It can also be switched off deliberately, which is what an installation evaluating the product does on day one.</p>' +
           '<h2>WhatsApp</h2>' +
           '<p>In much of the world this is the only channel a patient reliably reads. It carries the verification code when an account is created, the reminder the day before, and the booking conversation itself.</p>' +
-          '<p><b>How to connect it.</b> <b>Meta’s official cloud API</b> is the production path. It needs a business account, a verified number and an access token, and it carries the conversations and, through an Authentication template, the verification codes. A <b>self-hosted gateway</b> — a second container paired with a phone by QR — exists for development only.</p>' +
-          '<p><b>What the institution needs:</b> a phone number that belongs to the institution and not to a person, and a webhook address on your installation for inbound replies. That address stays closed — it returns nothing at all — until a shared secret is configured, so a half-finished setup never leaves an open endpoint.</p>' +
+          '<p><b>How to connect it.</b> <b>Meta’s official cloud API</b> is the production path. It needs a business account, a verified number and an access token, and it carries the conversations and, through an Authentication template, the verification codes. A <b>self-hosted gateway</b>, a second container paired with a phone by QR, exists for development only.</p>' +
+          '<p><b>What the institution needs:</b> a phone number that belongs to the institution and not to a person, and a webhook address on your installation for inbound replies. That address returns nothing at all until a shared secret is configured, so a half-finished setup never leaves an open endpoint.</p>' +
           '<p><b>Without it:</b> everything falls back to email. Codes, confirmations and reminders are sent, just on a channel fewer patients open.</p>' +
           '<h2>The rest</h2>' +
           '<p>The professional-licence registry, the clinical-history archives and third-party availability follow the same shape: configured, they add a capability; unconfigured, the screen that used them simply does not offer that assistance. <b>Email</b> is the eighth: a domain and an API key, and without them the site never blocks, it just does not send.</p>' +
@@ -364,12 +364,12 @@
 
       'writing-connector': {
         title: 'Writing a connector',
-        lead: 'A connector is a folder with a manifest and one class. If your country’s registry answers an HTTP call, this is an afternoon of work, not a fork of the project.',
+        lead: 'A connector is a folder with a manifest and one class. If your country’s registry answers an HTTP call, writing one takes about an afternoon and needs no fork of the project.',
         body:
           '<h2>The shape</h2>' +
           '<p>A connector is a directory under <code>app/connectors/</code> containing three things: a manifest declaring what it is, an implementation that talks to the outside world, and a thin adapter implementing the capability’s interface. Nothing else in the codebase needs to know your country exists.</p>' +
           '<pre><code>app/connectors/aadhaar/\n  __init__.py\n  connector.json   id, country, capability, config_keys, description\n  aadhaar.py       the HTTP client\n  adapter.py       implements IdentityVerificationConnector</code></pre>' +
-          '<p>The manifest declares one capability out of the eight, a two-letter country code, and every configuration key the connector reads. That last list is what the panel and the command line use to report the connector as configured or not — key names are shown, values never are.</p>' +
+          '<p>The manifest declares one capability out of the eight, a two-letter country code, and every configuration key the connector reads. That last list is what the panel and the command line use to report whether the connector is configured. They show the key names and never the values.</p>' +
           '<pre><code>python3 manage.py conn list\npython3 manage.py conn info &lt;id&gt;\npython3 manage.py conn enable &lt;id&gt; --set KEY=value\npython3 manage.py conn disable &lt;id&gt;</code></pre>' +
           '<h2>The interfaces</h2>' +
           '<ul>' +
@@ -388,8 +388,8 @@
             '<li><b>Fail with the shared errors.</b> Raise <code>ProviderUnavailable</code>, <code>IdentityNotFound</code>, <code>InvalidIdentity</code>, <code>EmrConflict</code> or <code>EmrRejected</code>, not a new exception type of your own. Every caller already handles those, which is what makes your country work without touching their code.</li>' +
             '<li><b>Ship a test mode.</b> A connector that can only be exercised against a live government endpoint cannot be tested, cannot be demonstrated, and cannot be reviewed. One flag, deterministic answers, no network. Every connector in the repository has one.</li>' +
             '<li><b>Degrade, never crash.</b> Unconfigured has to leave the product usable, and the pull request has to contain the test that proves it. This is the single rule the reviewer will check hardest.</li>' +
-            '<li><b>Never print a secret.</b> Not in a log line, not in an error message, not in the status screen. Presence or absence is the whole reportable surface.</li>' +
-            '<li><b>One capability per connector.</b> A registry that answers both identity and coverage is two connectors sharing a client, not one connector with a flag.</li>' +
+            '<li><b>Never print a secret.</b> Logs, error messages and the status screen may only say whether a secret is present.</li>' +
+            '<li><b>One capability per connector.</b> A registry that answers both identity and coverage becomes two connectors that share a client.</li>' +
           '</ul>' +
           '<h2>What a pull request needs</h2>' +
           '<ul>' +
@@ -405,18 +405,18 @@
     },
 
     es: {
-      navDocs: 'Documentación',
+      navDocs: 'Docs',
       docsNext: 'Seguí con',
       docsStatus: 'Estado',
 
       index: {
         title: 'Documentación de Human Rounds',
-        lead: 'Human Rounds es una plataforma médica de IA nativa para hospitales y clínicas. La IA hace el trabajo repetitivo alrededor de la consulta —entrevistar, leer papeles, resumir, cargar— y el equipo de salud decide. Hoy funciona en el Hospital de Pinamar.',
+        lead: 'Human Rounds es una plataforma médica construida alrededor de la IA para hospitales, clínicas y centros de salud, públicos y privados. La IA hace el trabajo repetitivo alrededor de la consulta, como la entrevista al paciente, la lectura de órdenes en papel y la carga de datos, y el equipo de salud toma las decisiones. Hoy funciona en el Hospital de Pinamar, Argentina.',
         body:
           '<h2>Cómo transcurre una consulta</h2>' +
           steps([
             ['visit-before', 'Antes.', 'El paciente saca turno en el sitio, por WhatsApp o en la ventanilla, y la IA lee la foto de la orden.'],
-            ['visit-door', 'En la puerta.', 'Mesa de entrada registra al paciente. Escanear el documento en la ventanilla en vez de tipearlo es un prototipo.'],
+            ['visit-door', 'En la puerta.', 'Mesa de entrada registra al paciente tipeando el número de documento, y escanearlo en la ventanilla es todavía un prototipo.'],
             ['visit-room', 'En el consultorio.', 'El médico abre la lista de pacientes del día, con un color de triage que sale de la entrevista y un resumen de la historia preparado antes de la consulta.'],
             ['visit-after', 'Después.', 'El turno pasa a la historia clínica: lo envía el servidor y lo reintenta solo, o lo carga en un clic una extensión del navegador donde el sistema de historia clínica no le da entrada a un servidor.']
           ]) +
@@ -451,15 +451,15 @@
             '<li><b>La confirmación del médico hace el papel.</b> Cuando la entrevista termina en una receta o una orden, el médico la confirma y el documento queda listo para imprimir.</li>' +
           '</ul>' +
           '<h2>Dónde no se le cree al modelo</h2>' +
-          '<p>Las banderas rojas son <b>código, no un prompt</b>. Ciertas respuestas suben el triage sin importar qué concluyó el modelo. El modelo puede subir la urgencia de un paciente; nunca puede bajarla del piso que fijan las reglas.</p>' +
+          '<p>Las banderas rojas son <b>código determinista</b> fuera de las instrucciones del modelo. Ciertas respuestas suben el triage sin importar qué concluyó el modelo. El modelo puede subir la urgencia de un paciente; nunca puede bajarla del piso que fijan las reglas.</p>' +
           '<p>El médico ve las respuestas crudas al lado del resumen, así un resumen equivocado se nota en vez de pasar desapercibido.</p>' +
           '<h2>Editar lo que pregunta</h2>' +
-          '<p>Las instrucciones de la entrevista —las preguntas que hace, la orden y la receta que redacta— <b>se editan desde el panel</b>, en Instrucciones de IA.</p>'
+          '<p>El equipo edita las instrucciones de la entrevista en el panel, en Instrucciones de IA. Ahí se definen las preguntas que hace y la orden y la receta que redacta.</p>'
       },
 
       'referral-orders': {
         title: 'Órdenes leídas por IA',
-        lead: 'El paciente le saca una foto a la orden en papel. La IA la lee —manuscrita incluida— y propone especialidad, médico y horario. El equipo aprueba o rechaza en un clic.',
+        lead: 'El paciente le saca una foto a la orden en papel, y la IA la lee, aunque esté escrita a mano, y propone especialidad, médico y horario. El equipo aprueba o rechaza la propuesta con un clic.',
         status: 'Funcionando. Necesita una clave de IA; sin ella la solicitud llega igual con su foto y el equipo lee la orden.',
         body:
           shot('referral-orders-es.png', 'La cola de solicitudes con la lectura de la IA',
@@ -472,8 +472,8 @@
             '<li>Si está <b>firmada y sellada</b>.</li>' +
           '</ul>' +
           '<h2>Qué ve el equipo</h2>' +
-          '<p>Cada solicitud llega con una lectura en castellano —<b>parece correcta</b> o <b>dudosa</b>— más los campos que extrajo la IA y la foto de donde los sacó. Nadie tiene que abrir otro visor para chequear un dato.</p>' +
-          '<p>Es <b>una sola lectura, no un jurado</b>: una pasada de un modelo. Sus instrucciones se editan desde el panel, y cuando las lecturas coinciden la cola entera se resuelve de a tandas.</p>' +
+          '<p>Cada solicitud llega con un veredicto en castellano, <b>parece correcta</b> o <b>dudosa</b>, junto con los campos que extrajo la IA y la foto de donde los sacó. Nadie tiene que abrir otro visor para chequear un dato.</p>' +
+          '<p>Cada orden recibe <b>una sola lectura</b>, una pasada de un modelo. Sus instrucciones se editan desde el panel, y cuando las lecturas coinciden la cola entera se resuelve de a tandas.</p>' +
           '<h2>Un rechazo trae el paso siguiente</h2>' +
           '<p>Al paciente nunca le llega un error pelado. Una orden vencida vuelve con qué hacer al respecto; una especialidad equivocada vuelve con el enlace a la correcta; una foto ilegible vuelve con el enlace para subir otra. Los motivos de rechazo son una <b>lista curada</b>, así la respuesta es la misma venga de donde venga.</p>'
       },
@@ -488,13 +488,13 @@
           '<h2>Qué trae el resumen</h2>' +
           '<ul>' +
             '<li><b>El motivo</b>, tomado de la entrevista previa, en palabras del paciente.</li>' +
-            '<li><b>Los antecedentes que importan</b> para la consulta de hoy, no el legajo entero.</li>' +
+            '<li><b>Los antecedentes que importan</b> para la consulta de hoy.</li>' +
             '<li><b>La medicación actual.</b></li>' +
             '<li><b>Tendencias</b>, cuando hay mediciones repetidas para graficar.</li>' +
             '<li><b>La última consulta</b> y qué se cambió en ella.</li>' +
           '</ul>' +
           '<h2>De dónde sale</h2>' +
-          '<p>El resumen se arma con lo que la instalación tiene del paciente más la entrevista previa, y se <b>prepara antes de la consulta</b>, hasta un día y medio antes, no mientras el médico espera. Las series numéricas las extrae el código y no el modelo, así un gráfico no puede mostrar un número que nadie registró.</p>' +
+          '<p>El resumen se arma con lo que la instalación tiene del paciente más la entrevista previa, y se <b>prepara antes de la consulta</b>, hasta un día y medio antes, así el médico no lo espera. Las series numéricas las extrae el código sin el modelo, así un gráfico no puede mostrar un número que nadie registró.</p>' +
           '<h2>Es un borrador</h2>' +
           '<p>El resumen dice en pantalla que lo escribió una IA. La historia clínica original está a un clic, y lo que queda asentado es la nota del médico.</p>'
       },
@@ -508,12 +508,12 @@
                'El documento se lee en la ventanilla y los campos entran a la historia clínica sin tipear.') +
           '<h2>Qué lee</h2>' +
           '<ul>' +
-            '<li><b>El código de barras del DNI</b>: número, sexo y fecha de nacimiento son confiables; los nombres con acento salen aproximados, porque el código es ASCII pelado.</li>' +
-            '<li><b>El QR de la credencial</b> de la obra social, que cada prestador diseña a su manera.</li>' +
-            '<li><b>Una foto en vez de la cámara en vivo</b>, cuando el celular o la red no acompañan. Si el código no decodifica, un modelo de visión lee la imagen.</li>' +
+            '<li>El código de barras del DNI. El número, el sexo y la fecha de nacimiento son confiables, y los nombres con acento salen aproximados, porque el código es ASCII simple.</li>' +
+            '<li>El QR de la credencial de la obra social, que cada prestador diseña a su manera.</li>' +
+            '<li>Una foto de la tarjeta, cuando la cámara del celular o la red no funcionan. Si el código de la foto no decodifica, un modelo de visión lee la imagen.</li>' +
           '</ul>' +
           '<h2>Aprender una credencial desconocida</h2>' +
-          '<p>Un QR que no se reconoce pasa por cuatro etapas, y <b>el modelo es la última, no la primera</b>: prestadores conocidos, después reglas aprendidas en escaneos anteriores, después una lectura estructural de los campos crudos, y recién ahí una llamada al modelo. Lo que el modelo deduce se guarda como regla, así el próximo paciente con esa credencial entra al instante y sin costo.</p>' +
+          '<p>Un QR que no se reconoce pasa por cuatro etapas, y <b>el modelo es recién la última</b>: prestadores conocidos, después reglas aprendidas en escaneos anteriores, después una lectura estructural de los campos crudos, y recién ahí una llamada al modelo. Lo que el modelo deduce se guarda como regla, así el próximo paciente con esa credencial entra al instante y sin costo.</p>' +
           '<h2>El paciente se puede registrar solo</h2>' +
           '<p>El mismo lector corre en el celular del paciente, que enfoca un código denso muchísimo mejor que una webcam de escritorio. El auto-registro cae en una cola en la ventanilla, donde mesa de entrada lo confirma contra la historia clínica.</p>' +
           '<p>Este lector de ventanilla es distinto del registro con foto del documento que se describe en <a href="/docs/booking-and-queue">Turnos</a>, que es parte del producto.</p>'
@@ -527,7 +527,7 @@
           shot('health-record-handoff-es.png', 'La cola de envíos a la historia clínica reintentando',
                'La cola se vacía sola. Nadie vuelve a cargar un turno porque un sistema se cayó.') +
           '<h2>Nada se rompe por una integración</h2>' +
-          '<p>La regla es que <b>primero se guarda acá</b>. El equipo aprueba, el turno existe, y el envío es un trabajo en segundo plano. Un envío fallido es una fila en una cola con hora de reintento, no un error que la ventanilla tenga que entender.</p>' +
+          '<p>La regla es que <b>primero se guarda acá</b>. Cuando el equipo aprueba, el turno ya existe, y el envío corre como un trabajo en segundo plano. Un envío fallido queda como una fila en una cola con hora de reintento, así la ventanilla nunca ve un error que tenga que interpretar.</p>' +
           '<p>Lo mismo vale para el mail y los mensajes: si falta una clave se saltea la notificación, nunca se cae el turno.</p>' +
           '<h2>La extensión del navegador</h2>' +
           '<p>Algunos sistemas de historia clínica no le dan a un servidor dónde escribir. Para esos, una extensión en el navegador del equipo toma los turnos aprobados de Human Rounds y carga cada uno en la pantalla del propio sistema, con la sesión de quien está trabajando. Así trabaja el Hospital de Pinamar.</p>' +
@@ -545,13 +545,13 @@
           shot('booking-es.png', 'El paciente eligiendo un horario', '') +
           '<h2>Encontrar el servicio</h2>' +
           '<p>El paciente escribe lo que busca y la búsqueda contesta desde las primeras letras, en el hospital y en todos los centros de salud a la vez. Compara raíces de palabra, así <i>cardio</i> encuentra cardiología y <i>traumato</i> encuentra traumatología, y busca en especialidades, en nombres de servicio y en los profesionales.</p>' +
-          '<p>Lo que nunca hace es inventar una opción. Un servicio por orden de llegada aparece dicho así y lleva a los horarios de atención, no a un calendario. Un servicio que la instalación no ofrece lo dice y muestra los que sí.</p>' +
+          '<p>Lo que nunca hace es inventar una opción. Un servicio por orden de llegada aparece dicho así y lleva a los horarios de atención en lugar de un calendario. Un servicio que la instalación no ofrece lo dice y muestra los que sí.</p>' +
           '<h2>Que le ofrezcan un horario</h2>' +
           '<ul>' +
             '<li><b>Los horarios son reales.</b> Salen de la agenda del profesional, menos lo ya tomado, menos los cierres de ese día. No se ofrece nada que después la ventanilla tenga que deshacer.</li>' +
             '<li><b>El más cercano primero, agrupado por día.</b> El paciente ve la primera fecha que existe y desde ahí camina para adelante.</li>' +
             '<li><b>El horario elegido queda reservado</b> mientras termina: tres minutos para quien ya entró con su cuenta, diez para quien todavía tiene que entrar. Dos personas no pueden tomar el mismo, y un trámite abandonado libera el horario solo.</li>' +
-            '<li><b>El primer turno que se muestra es el primero, no el único.</b> Toda pantalla que promete un horario lleva a un flujo que de verdad puede darlo.</li>' +
+            '<li><b>El primer turno que se muestra es el más temprano, y los demás vienen después.</b> Toda pantalla que promete un horario lleva a un flujo que de verdad puede darlo.</li>' +
           '</ul>' +
           '<h2>Tres puertas, un mismo turno</h2>' +
           '<p>Se puede sacar turno <b>en el sitio</b>, <b>en el chat</b> de la esquina de la página o <b>por WhatsApp</b>: el asistente hace las mismas preguntas y produce la misma solicitud. El chat necesita una clave de IA y WhatsApp necesita su conector; una puerta que no está conectada no se muestra. Una conversación que arranca en WhatsApp se ata con un código corto a la cuenta que ya está logueada en el sitio, así nadie dicta el número de documento dos veces.</p>' +
@@ -562,57 +562,57 @@
           '<h2>Antes de la consulta</h2>' +
           '<ul>' +
             '<li><b>Una confirmación al momento</b>, con la dirección de ese centro en particular, la fecha en palabras y qué llevar.</li>' +
-            '<li><b>Preparación por servicio</b> —ayuno, estudios previos, llegar antes—, escrita una sola vez contra el servicio, así dice lo mismo en el sitio, en el mail y en la ventanilla.</li>' +
+            '<li>Cada servicio tiene sus propias instrucciones de preparación, como ayuno, estudios previos o llegar antes. Se escriben una sola vez para el servicio, así el sitio, el mail y la ventanilla dicen lo mismo.</li>' +
             '<li><b>Un recordatorio el día antes</b>, por mail, y por WhatsApp donde está conectado, que hace una pregunta de sí o no. Contestar confirma o cancela; al paciente no se le pide nada más.</li>' +
           '</ul>' +
           '<h2>Cancelar y la lista de espera</h2>' +
           '<p>Se cancela desde el mail, desde el recordatorio o desde la propia cuenta. Un turno liberado no queda ahí: se le ofrece automáticamente al próximo de la lista de espera de ese servicio, y la oferta vence para que siga al siguiente si nadie la toma.</p>' +
           '<p>La lista de espera existe porque la respuesta honesta a «no hay nada hasta octubre» no es mandar al paciente a su casa. Se anota una vez y le avisan cuando se libera algo.</p>' +
           '<h2>Cuando la respuesta es no</h2>' +
-          '<p>Un rechazo siempre trae el paso siguiente concreto, y el paso es un link, no la home. Una orden que no se pudo leer trae la indicación de volver a sacarle la foto, con las partes que faltaban dichas por su nombre. Un servicio sin disponibilidad trae la lista de espera y el centro más cercano que sí tiene. Un paciente que ya llegó al máximo de turnos ve el turno que tiene, con la opción de moverlo.</p>' +
+          '<p>Un rechazo siempre trae el paso siguiente concreto, con un link a la página que corresponde. Una orden que no se pudo leer trae la indicación de volver a sacarle la foto, con las partes que faltaban dichas por su nombre. Un servicio sin disponibilidad trae la lista de espera y el centro más cercano que sí tiene. Un paciente que ya llegó al máximo de turnos ve el turno que tiene, con la opción de moverlo.</p>' +
           '<h2>Dos reglas que conviene saber</h2>' +
           '<p><b>Lo que es por orden de llegada sólo ofrece turno para el mismo día.</b> Si un servicio se atiende por demanda espontánea, ninguna pantalla le promete un horario para otro día.</p>' +
           '<p><b>Cuántos turnos puede tener un paciente a la vez es un número</b>, que se resuelve por médico, después por servicio y después por instalación. Kinesiología sale con diez porque un tratamiento son diez sesiones; casi todo lo demás sale con uno. Aplica a lo que el paciente saca solo, nunca a lo que le carga la ventanilla.</p>'
       },
 
       'staff-panel': {
-        title: 'La ventanilla y el panel',
-        lead: 'Una sola lista con todo lo que pidieron los pacientes. El panel es donde se toman las decisiones; la IA sólo llega preparada a ellas.',
+        title: 'La ventanilla de recepción y el panel del equipo',
+        lead: 'Todo lo que piden los pacientes llega a una sola lista en el panel del equipo. La IA lee primero cada pedido, y el equipo toma todas las decisiones.',
         status: 'Funcionando en la instalación de Pinamar.',
         body:
           '<h2>Solicitudes</h2>' +
           shot('referral-orders-es.png', 'La lista de Solicitudes, con la lectura de la IA de cada orden') +
           '<p>Cada solicitud cae en una sola lista, la más vieja primero, con la lectura de la orden ya hecha al lado: qué estudio pide, a qué especialidad corresponde, si están la firma y la matrícula del profesional. La persona de la ventanilla aprueba, rechaza, o corrige y aprueba.</p>' +
-          '<p>Aprobar hace tres cosas de una: da el turno, lo pasa a la historia clínica y le avisa al paciente. Si la historia clínica está caída, el turno y el aviso salen igual y el envío espera su momento. Detalle: <a href="/docs/health-record-handoff">Envío a la historia clínica</a>.</p>' +
-          '<p>Rechazar elige un motivo de una lista corta y curada en vez de escribir texto libre, porque el motivo es lo que lee el paciente y es lo que se convierte en la instrucción para arreglarlo. La lista se edita en el panel cuando aparece un motivo nuevo que resulta ser real.</p>' +
+          '<p>Al aprobar una solicitud se da el turno, se envía a la historia clínica y se le avisa al paciente por mail. Si la historia clínica está caída, el turno y el aviso salen igual, y la historia recibe el turno más tarde. Detalle: <a href="/docs/health-record-handoff">Envío a la historia clínica</a>.</p>' +
+          '<p>Para rechazar una solicitud, el equipo elige un motivo de una lista corta. El paciente lee ese motivo y sabe qué tiene que corregir, por eso sale de la lista y no se escribe a mano. Cuando un motivo nuevo se repite, la administración lo agrega a la lista en el panel.</p>' +
           '<h2>Los pacientes de hoy</h2>' +
-          '<p>El día en una pantalla: quién viene, a qué hora, con qué profesional, con qué cobertura y si contestó el recordatorio. El que llega sin turno se agrega acá, así la lista se parece a la sala de espera y no al calendario.</p>' +
+          '<p>Esta pantalla muestra el día: quién viene, a qué hora, con qué profesional, con qué cobertura y si contestó el recordatorio. El equipo agrega a quien llega sin turno, así la lista coincide con la gente que está en la sala de espera.</p>' +
           '<h2>Agendas y calendario</h2>' +
           '<ul>' +
-            '<li><b>Cada profesional tiene su agenda</b>: días, horarios, duración del turno, en qué centro, para qué servicios.</li>' +
-            '<li><b>Las excepciones son de primera clase</b>: un feriado, una capacitación, una tarde que se atiende en otro lado. El sitio deja de ofrecer esos horarios apenas se cargan.</li>' +
-            '<li><b>El calendario refleja el real.</b> Lo que ve la ventanilla y lo que puede tomar el paciente son el mismo dato, no dos sistemas sincronizados a mano.</li>' +
-            '<li><b>Un profesional que se va se deshabilita, nunca se elimina</b>, si tiene turnos: la historia tiene que quedar legible.</li>' +
+            '<li>Cada profesional tiene una agenda con días, horarios, duración del turno, centro y servicios.</li>' +
+            '<li>El equipo puede cargar excepciones a una agenda, como un feriado, una capacitación o una tarde en otro centro. El sitio deja de ofrecer esos horarios apenas se cargan.</li>' +
+            '<li>La ventanilla y los pacientes ven el mismo calendario, así nadie tiene que copiar turnos entre dos sistemas.</li>' +
+            '<li>Un profesional que se va y tiene turnos registrados se deshabilita en lugar de eliminarse, así su historia sigue legible.</li>' +
           '</ul>' +
           '<h2>Quién ve qué</h2>' +
-          '<p>El producto viene con estos roles, y un endpoint nuevo queda cerrado para todos hasta que se abre a propósito:</p>' +
+          '<p>El producto viene con cinco roles, y un endpoint nuevo queda cerrado para todos hasta que se abre a propósito:</p>' +
           '<ul>' +
-            '<li><b>Administración</b>: todo, incluidos usuarios, servicios y configuración.</li>' +
-            '<li><b>Admisión</b>: las solicitudes, los pacientes de hoy, sacar turno en nombre de alguien.</li>' +
-            '<li><b>Agendas</b>: las agendas, las excepciones y los días cerrados.</li>' +
-            '<li><b>Profesional</b>: su propia agenda y sus propios pacientes, con la entrevista previa y el resumen de la historia.</li>' +
-            '<li><b>Reportes</b>: los números, y nada identificatorio más allá de lo que un reporte necesita.</li>' +
+            '<li>La administración ve todo, incluidos usuarios, servicios y configuración.</li>' +
+            '<li>Admisión atiende las solicitudes y los pacientes de hoy, y saca turnos en nombre de un paciente.</li>' +
+            '<li>Quien maneja las agendas edita agendas, excepciones y días cerrados.</li>' +
+            '<li>Un profesional ve su propia agenda y sus pacientes, con la entrevista previa y el resumen de la historia.</li>' +
+            '<li>Quien tiene el rol de reportes ve los números y ningún dato identificatorio más allá de lo que un reporte necesita.</li>' +
           '</ul>' +
-          '<p>Cada instalación suma sus propios roles en la pantalla Roles y permisos. Se entra con contraseña y, si se quiere, un segundo factor o una passkey; donde un portal de la ciudad da el ingreso al equipo, como en Pinamar, lo hace el portal. La sesión es la única fuente de identidad en todo el producto.</p>' +
+          '<p>Cada instalación suma sus propios roles en la pantalla Roles y permisos. El equipo entra con contraseña y, si quiere, con un segundo factor o una passkey. Donde un portal de la ciudad da el ingreso al equipo, como en Pinamar, el ingreso lo maneja el portal. La sesión es la única fuente de identidad en todo el producto.</p>' +
           '<h2>Reportes</h2>' +
-          '<p>Cada reporte contesta una pregunta y dice la respuesta en una oración antes de dibujar nada: cuánto de la capacidad ofrecida se usó de verdad, quién no vino y en qué servicios, y cuánta atención dada a pacientes con cobertura nunca se le facturó a la obra social.</p>' +
+          '<p>Cada reporte contesta una pregunta en una oración arriba de su gráfico. Los reportes muestran cuánto de la capacidad ofrecida se usó, quién no vino y a qué servicios, y cuánta atención dada a pacientes con cobertura nunca se le facturó a la obra social.</p>' +
           '<h2>Configuración y estado del sistema</h2>' +
-          '<p>Idiomas, ubicación, los textos del sitio, las instrucciones de la IA y las claves se editan desde el panel, sin volver a desplegar. Las claves se muestran como presentes o ausentes, nunca se imprimen. Una pantalla de estado dice qué integraciones están contestando ahora mismo —la historia clínica, el padrón de cobertura, WhatsApp, el mail, el proveedor de IA— así «no anda» tiene una dirección antes de que alguien abra una terminal.</p>'
+          '<p>Idiomas, ubicación, los textos del sitio, las instrucciones de la IA y las claves se editan en el panel, sin volver a desplegar. El panel muestra si cada clave está cargada y nunca muestra su valor. Una pantalla de estado muestra qué integraciones están contestando ahora mismo, entre ellas la historia clínica, el padrón de cobertura, WhatsApp, el mail y el proveedor de IA.</p>'
       },
 
       install: {
         title: 'Instalación',
-        lead: 'Un contenedor y una base Postgres. Sin caché, sin broker de mensajes. El primer arranque abre un asistente que escribe el paquete de datos de la instalación.',
+        lead: 'Human Rounds corre en un contenedor junto a una base Postgres y no necesita caché ni broker de mensajes. En el primer arranque, un asistente escribe el paquete de datos de la instalación.',
         body:
           '<h2>Qué hace falta</h2>' +
           '<ul>' +
@@ -626,7 +626,7 @@
           '<p><code>install.sh</code> revisa Docker, crea <code>.env</code> a partir de <code>.env.example</code>, levanta la aplicación y Postgres con Docker Compose, espera a que los dos estén sanos e imprime la dirección del asistente. Lo mismo a mano:</p>' +
           '<pre><code>cp .env.example .env\ndocker compose up -d --build\n# then open http://localhost:7700/setup</code></pre>' +
           '<p>Logs: <code>docker compose logs -f app</code>. Apagar: <code>docker compose down</code>.</p>' +
-          '<p>El <b>asistente de instalación</b> tiene siete pasos —Bienvenida, Ubicación, Paquete de datos, Idiomas, Cuenta de administración, Claves de API (opcional) y Listo— y recién escribe en la base en el último, así un setup abandonado no deja nada.</p>' +
+          '<p>El <b>asistente de instalación</b> tiene siete pasos: Bienvenida, Ubicación, Paquete de datos, Idiomas, Cuenta de administración, Claves de API (opcional) y Listo. Recién escribe en la base en el último, así un setup abandonado no deja nada.</p>' +
           '<h2>Sin Docker</h2>' +
           '<pre><code>apt-get install poppler-utils ffmpeg postgresql-client tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng\npip install -r requirements.txt\nDATABASE_URL=postgresql://user:password@localhost/humanrounds TURNOS_ASGI=1 PORT=7700 python3 asgi_main.py</code></pre>' +
           '<p><code>poppler-utils</code> convierte en imagen una orden que llega en PDF antes de que la lea la IA, <code>ffmpeg</code> convierte los mensajes de voz de los pacientes, <code>tesseract-ocr</code> lee el texto de los documentos subidos y <code>postgresql-client</code> saca los dumps de la base para los backups. El esquema se crea en el primer arranque.</p>' +
@@ -637,36 +637,36 @@
           '<h2>Qué corre de fondo</h2>' +
           '<p>Una cola de trabajos guardada en el mismo Postgres hace lo que nadie dispara. Por defecto corre dentro del proceso web; una instalación con más carga la levanta como un worker aparte. Los trabajos: mandar los recordatorios del día antes, re-ofrecer un turno liberado a la lista de espera, reintentar los turnos que rechazó la historia clínica, preparar los resúmenes de historia antes del consultorio, sacar backups fuera de la máquina y mirar si el proveedor de IA está contestando. Cada uno se apaga con una opción, y si uno falla degrada sólo lo suyo.</p>' +
           '<h2>El paquete de datos</h2>' +
-          '<p>Todo lo propio de un pueblo —centros, servicios, profesionales, especialidades, preparaciones, los textos del sitio— vive en un <b>paquete de datos</b> apilado sobre uno de país y uno global. Sólo escribís lo que difiere de la capa de abajo. Actualizar el software no lo toca, y una segunda instalación es un segundo paquete, no un fork.</p>' +
+          '<p>Todo lo propio de un pueblo, como centros, servicios, profesionales, especialidades, preparaciones y los textos del sitio, vive en un <b>paquete de datos</b> apilado sobre uno de país y uno global. Sólo escribís lo que difiere de la capa de abajo. Actualizar el software no lo toca, y una segunda instalación tiene su propio paquete sobre el mismo código.</p>' +
           '<h2>Actualizar</h2>' +
           '<p>Traés los cambios y volvés a desplegar. La base se migra sola al arrancar, sólo hacia adelante, y se niega a correr dos veces la misma migración. Tu paquete de datos, tu configuración y lo subido viven afuera de la imagen y sobreviven intactos. Igual sacá el dump antes.</p>' +
           '<h2>Módulos</h2>' +
-          '<p>Los turnos son un módulo. La entrevista previa es otro. Un módulo se puede apagar en una instalación que no lo quiere, y uno nuevo se enchufa al mismo núcleo: el núcleo es dueño de la cuenta, la sesión, los roles y el paquete de datos, y el módulo es dueño de sus rutas y sus pantallas.</p>' +
+          '<p>Los turnos y la entrevista previa son módulos separados. Una instalación puede apagar el módulo que no necesita, y uno nuevo se enchufa al mismo núcleo: el núcleo es dueño de la cuenta, la sesión, los roles y el paquete de datos, y el módulo es dueño de sus rutas y sus pantallas.</p>' +
           '<h2>La configuración y dónde vive</h2>' +
-          '<p>Del entorno, el proceso sólo necesita la conexión a la base y su puerto. Todo lo que la institución cambia después —idiomas, ubicación, claves, los textos, las instrucciones de la IA— se edita desde el panel y tiene efecto sin volver a desplegar. Los conectores se activan desde la línea de comandos; ver <a href="/docs/connectors">Conectores</a>. Los secretos se escriben, no se leen: el panel dice si una clave está o no está, y nada más.</p>'
+          '<p>Del entorno, el proceso sólo necesita la conexión a la base y su puerto. Todo lo que la institución cambia después, incluidos idiomas, ubicación, claves, los textos y las instrucciones de la IA, se edita desde el panel y tiene efecto sin volver a desplegar. Los conectores se activan desde la línea de comandos; ver <a href="/docs/connectors">Conectores</a>. Los secretos se escriben, no se leen: el panel dice si una clave está o no está, y nada más.</p>'
       },
 
       connectors: {
         title: 'Conectores',
-        lead: 'Identidad, cobertura, historia clínica y mensajería son distintos en cada país. Cada uno vive detrás de una interfaz chica, así sumar un país es un pull request y no un fork; y andar sin ninguno igual te deja un sistema de turnos funcionando.',
+        lead: 'Identidad, cobertura, historia clínica y mensajería funcionan distinto en cada país. Cada una vive detrás de una interfaz chica, así que sumar un país es sumar conectores al proyecto. Sin ningún conector, Human Rounds igual funciona como sistema de turnos.',
         body:
           '<h2>Las ocho cosas que puede ser un conector</h2>' +
           '<ul>' +
-            '<li><b>Identidad</b>: verificar a una persona contra el sistema nacional de identidad.</li>' +
-            '<li><b>Cobertura</b>: a qué obra social o sistema público pertenece el paciente.</li>' +
-            '<li><b>La historia clínica</b>: escribir los turnos en el sistema de registro de la institución.</li>' +
-            '<li><b>Antecedentes</b>: leer lo que ya existe de ese paciente, incluidos archivos anteriores al sistema actual.</li>' +
-            '<li><b>Registros profesionales</b>: confirmar que una matrícula existe y está activa.</li>' +
-            '<li><b>Mensajería</b>: el canal que la gente de ese país realmente contesta.</li>' +
-            '<li><b>Disponibilidad externa</b>: turnos que viven en el sistema de otro.</li>' +
-            '<li><b>Mail</b>: el proveedor que manda confirmaciones y recordatorios.</li>' +
+            '<li>Un conector de identidad verifica a una persona contra el sistema nacional de identidad.</li>' +
+            '<li>Un conector de cobertura averigua a qué obra social o sistema público pertenece el paciente.</li>' +
+            '<li>Un conector de historia clínica escribe los turnos en el sistema de registro de la institución.</li>' +
+            '<li>Un conector de antecedentes lee lo que ya existe de ese paciente, incluidos archivos anteriores al sistema actual.</li>' +
+            '<li>Un conector de registros profesionales confirma que una matrícula existe y está activa.</li>' +
+            '<li>Un conector de mensajería usa el canal que la gente de ese país realmente contesta.</li>' +
+            '<li>Un conector de disponibilidad muestra turnos que viven en el sistema de otra organización.</li>' +
+            '<li>Un conector de mail manda confirmaciones y recordatorios por un proveedor de correo.</li>' +
           '</ul>' +
           '<p>Argentina trae conectores para la mayoría. La historia clínica no tiene uno por defecto: cada instalación elige el suyo. Los archivos de antecedentes son stubs. Abajo están los cuatro que una institución suele prender primero, y exactamente qué tiene que conseguir para hacerlo.</p>' +
           '<p>Un conector se activa desde la línea de comandos, y <code>conn list</code> muestra cuáles están configurados:</p>' +
           '<pre><code>python3 manage.py conn enable &lt;id&gt; --set KEY=value\npython3 manage.py conn list</code></pre>' +
           '<h2>Identidad</h2>' +
           '<p>Deja que el paciente entre como él mismo, verificado contra el proveedor nacional de identidad, en vez de una contraseña que después hay que resetear por teléfono.</p>' +
-          '<p><b>Qué necesita la institución:</b> estar registrada ante el proveedor nacional de identidad, que en Argentina es el trámite del municipio con el registro, no nuestro. Ese registro devuelve un identificador de cliente y un secreto, y toma la dirección de retorno de tu instalación. Tres valores, y aparece el botón de ingreso.</p>' +
+          '<p><b>Qué necesita la institución:</b> estar registrada ante el proveedor nacional de identidad, que en Argentina es el trámite del propio municipio con el registro. Ese registro devuelve un identificador de cliente y un secreto, y toma la dirección de retorno de tu instalación. Con esos tres valores cargados aparece el botón de ingreso.</p>' +
           '<p><b>Mientras no lo tenés:</b> un modo de prueba corre todo el flujo de ingreso contra identidades sintéticas, sin salir a la red, así las pantallas se revisan y se muestran mientras el papeleo avanza. <b>Sin esto:</b> queda el ingreso con contraseña. El producto no deja que una instalación se quede sin ninguna forma de entrar.</p>' +
           '<h2>Cobertura</h2>' +
           '<p>Contesta «en qué obra social está hoy esta persona» desde el padrón nacional, al registrarse y otra vez al momento del turno. Es lo que hace posible el recupero, porque el paciente que dice no tener cobertura muchas veces la tiene.</p>' +
@@ -674,12 +674,12 @@
           '<p><b>Sin esto:</b> el paciente tipea su obra social y su número de afiliado a mano, como hace hoy en cualquier ventanilla.</p>' +
           '<h2>La historia clínica</h2>' +
           '<p>Empuja cada turno aprobado al sistema de registro clínico de la institución, para que la consulta exista donde el médico trabaja de verdad y no sólo en Human Rounds.</p>' +
-          '<p><b>Qué necesita la institución:</b> la dirección de su instancia, un usuario de servicio con su contraseña creado ahí adentro, y el identificador propio de la institución en ese sistema. Los profesionales y las especialidades que ofrecés tienen que existir también de aquel lado: ese mapeo es el trabajo real, y se hace una sola vez.</p>' +
+          '<p><b>Qué necesita la institución:</b> la dirección de su instancia, un usuario de servicio con su contraseña creado ahí adentro, y el identificador propio de la institución en ese sistema. Los profesionales y las especialidades que ofrecés tienen que existir también de aquel lado. Hacerlos coincidir es la mayor parte del trabajo, y se hace una sola vez.</p>' +
           '<p><b>Sin esto, o cuando se cae:</b> aprobar igual da el turno e igual le avisa al paciente. La escritura queda encolada y se reintenta sola cada pocos minutos, y a un sistema que está rechazando no se lo martilla. Nada de lo que hace un paciente o una recepcionista se traba porque la historia clínica no esté. También se puede apagar a propósito, que es lo que hace el primer día una institución que está evaluando el producto.</p>' +
           '<h2>WhatsApp</h2>' +
           '<p>En buena parte del mundo es el único canal que el paciente lee de verdad. Lleva el código de verificación al crear la cuenta, el recordatorio del día antes y la propia conversación para sacar turno.</p>' +
-          '<p><b>Cómo conectarlo.</b> La <b>API oficial de Meta</b> es el camino de producción. Pide una cuenta de empresa, un número verificado y un token de acceso, y lleva las conversaciones y, con una plantilla de autenticación, los códigos de verificación. Una <b>pasarela propia</b> —un segundo contenedor vinculado a un teléfono por QR— existe sólo para desarrollo.</p>' +
-          '<p><b>Qué necesita la institución:</b> un número de teléfono que sea de la institución y no de una persona, y una dirección de webhook en tu instalación para las respuestas que entran. Esa dirección queda cerrada —no devuelve absolutamente nada— hasta que se configura un secreto compartido, así una instalación a medio hacer nunca deja un endpoint abierto.</p>' +
+          '<p><b>Cómo conectarlo.</b> La <b>API oficial de Meta</b> es el camino de producción. Pide una cuenta de empresa, un número verificado y un token de acceso, y lleva las conversaciones y, con una plantilla de autenticación, los códigos de verificación. Una <b>pasarela propia</b>, un segundo contenedor vinculado a un teléfono por QR, existe sólo para desarrollo.</p>' +
+          '<p><b>Qué necesita la institución:</b> un número de teléfono que sea de la institución y no de una persona, y una dirección de webhook en tu instalación para las respuestas que entran. Esa dirección no devuelve absolutamente nada hasta que se configura un secreto compartido, así una instalación a medio hacer nunca deja un endpoint abierto.</p>' +
           '<p><b>Sin esto:</b> todo cae al mail. Códigos, confirmaciones y recordatorios salen igual, sólo que por un canal que abren menos pacientes.</p>' +
           '<h2>Lo demás</h2>' +
           '<p>El registro de matrículas, los archivos de historia clínica y la disponibilidad de terceros siguen la misma forma: configurados suman una capacidad; sin configurar, la pantalla que los usaba simplemente no ofrece esa ayuda. El <b>mail</b> es el octavo: un dominio y una clave, y sin eso el sitio nunca se traba, solamente no manda.</p>' +
@@ -689,7 +689,7 @@
 
       'writing-connector': {
         title: 'Escribir un conector',
-        lead: 'Un conector es una carpeta con un manifiesto y una clase. Si el registro de tu país contesta una llamada HTTP, esto es una tarde de trabajo, no un fork del proyecto.',
+        lead: 'Un conector es una carpeta con un manifiesto y una clase. Si el registro de tu país contesta una llamada HTTP, escribir uno lleva más o menos una tarde y no necesita un fork del proyecto.',
         body:
           '<h2>La forma</h2>' +
           '<p>Un conector es un directorio dentro de <code>app/connectors/</code> con tres cosas: un manifiesto que declara qué es, una implementación que habla con el mundo exterior y un adaptador finito que implementa la interfaz de la capacidad. Nada más en el código necesita enterarse de que tu país existe.</p>' +
@@ -713,8 +713,8 @@
             '<li><b>Fallá con los errores compartidos.</b> Levantá <code>ProviderUnavailable</code>, <code>IdentityNotFound</code>, <code>InvalidIdentity</code>, <code>EmrConflict</code> o <code>EmrRejected</code>, no un tipo de excepción nuevo tuyo. Todos los que llaman ya los manejan, y eso es lo que hace que tu país funcione sin tocar el código de nadie.</li>' +
             '<li><b>Traé un modo de prueba.</b> Un conector que sólo se puede ejercitar contra un endpoint estatal en vivo no se puede testear, ni mostrar, ni revisar. Una bandera, respuestas deterministas, cero red. Todos los conectores del repositorio tienen uno.</li>' +
             '<li><b>Degradá, no revientes.</b> Sin configurar tiene que dejar el producto usable, y el pull request tiene que traer el test que lo demuestra. Es la regla que el revisor va a mirar más fuerte.</li>' +
-            '<li><b>Nunca imprimas un secreto.</b> Ni en un log, ni en un mensaje de error, ni en la pantalla de estado. Que esté o no esté es toda la superficie reportable.</li>' +
-            '<li><b>Una capacidad por conector.</b> Un registro que contesta identidad y cobertura son dos conectores compartiendo un cliente, no un conector con una bandera.</li>' +
+            '<li><b>Nunca imprimas un secreto.</b> Los logs, los mensajes de error y la pantalla de estado sólo pueden decir si el secreto está cargado.</li>' +
+            '<li><b>Una capacidad por conector.</b> Un registro que contesta identidad y cobertura se vuelve dos conectores que comparten un cliente.</li>' +
           '</ul>' +
           '<h2>Qué tiene que traer un pull request</h2>' +
           '<ul>' +
