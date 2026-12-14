@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Human Rounds</title>
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="/web/human-rounds-mark-32-dark.png?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" href="/web/human-rounds-mark-32.png?v=4">
+  <link rel="apple-touch-icon" href="/web/human-rounds-mark-180.png?v=4">
+  <link rel="stylesheet" href="/web/fonts.css?v=1203a">
+  <link rel="stylesheet" href="/web/landing.css?v=1115d">
+  <link rel="stylesheet" href="/web/public-footer.css?v=1115">
+  <link rel="stylesheet" href="/web/legal.css?v=1115">
+  <script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var lang = q || localStorage.getItem('human-rounds-language') || 'en';
+      document.documentElement.lang = lang;
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="/web/public-theme.css?v=1115">
+</head>
+<body>
+  <header class="site-header site-header--bilingual">
+    <a class="brand" href="/" aria-label="Human Rounds home">
+      <img src="/web/human-rounds-mark.png?v=2" alt="" width="55" height="55">
+      <span>Human Rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/#platform" data-i18n="navHow">How it works</a>
+      <a href="/docs" data-i18n="navDocs">Docs</a>
+      <a href="/#roadmap" data-i18n="navRoadmap">Roadmap</a>
+      <a href="https://github.com/visualpharm/human-rounds" rel="noopener" data-i18n="navGithub">GitHub</a>
+      <a href="https://demo.humanrounds.org/" data-i18n="navDemo">Live demo</a>
+      <a href="/#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <nav class="site-actions" aria-label="Language">
+      <select class="language-select" data-language-select aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh" lang="zh">中文</option>
+        </select>
+    </nav>
+  </header>
+
+  <main>
+    <article class="post-section public-wrap">
+      <div class="post-body legal-body">
+        <h1 data-nf="t">Page not found</h1>
+        <p data-nf="p">This address does not exist or has moved.</p>
+        <p><a href="/" data-nf="a">Go to the home page</a></p>
+      </div>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var T = {"en": ["Page not found", "This address does not exist or has moved.", "Go to the home page"], "es": ["Página no encontrada", "Esta dirección no existe o se mudó.", "Ir al inicio"], "pt": ["Página não encontrada", "Este endereço não existe ou foi movido.", "Ir para o início"], "fr": ["Page introuvable", "Cette adresse n’existe pas ou a été déplacée.", "Aller à l’accueil"], "it": ["Pagina non trovata", "Questo indirizzo non esiste o è stato spostato.", "Vai alla home"], "de": ["Seite nicht gefunden", "Diese Adresse existiert nicht oder wurde verschoben.", "Zur Startseite"], "ru": ["Страница не найдена", "Такого адреса нет или он переехал.", "На главную"], "uk": ["Сторінку не знайдено", "Такої адреси немає або її перенесено.", "На головну"], "ja": ["ページが見つかりません", "このアドレスは存在しないか、移動されました。", "ホームへ"], "zh": ["找不到页面", "此地址不存在或已移动。", "返回首页"]};
+    function apply(lang) {
+      var t = T[lang] || T.en;
+      document.title = t[0] + ' — Human Rounds';
+      document.querySelector('[data-nf="t"]').textContent = t[0];
+      document.querySelector('[data-nf="p"]').textContent = t[1];
+      document.querySelector('[data-nf="a"]').textContent = t[2];
+    }
+    apply(document.documentElement.lang);
+    window.addEventListener('human-rounds:language', function (e) { apply(e.detail.lang); });
+  })();
+  </script>
+
+  <footer data-public-footer></footer>
+  <script src="/web/public-footer.js?v=1115"></script>
+  <script src="/web/landing.js?v=1115"></script>
+  <script src="/web/public-theme.js?v=1115"></script>
+</body>
+</html>
