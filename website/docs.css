@@ -256,18 +256,12 @@
   .docs-shot { margin-inline: calc(50% - 50vw); }
   .docs-shot button { border-radius: 0; border-left: 0; border-right: 0; }
   /* The caption is text, not the shot: it keeps the header's left edge. */
-  .docs-shot figcaption { padding-inline: 17px; }
+  .docs-shot figcaption { padding-inline: 32px; }
 }
-@media (max-width: 390px) {
-  .docs-shot figcaption { padding-inline: 12px; }
-}
-
-/* One left edge with the header on phones: same widths as .site-header. */
-@media (max-width: 620px) {
-  .docs-shell { width: min(100% - 34px, var(--wrap)); }
-}
-@media (max-width: 390px) {
-  .docs-shell { width: min(100% - 24px, var(--wrap)); }
+/* One left edge with the header on narrow phones (site.css drops to 16px at 380). */
+@media (max-width: 380px) {
+  .docs-shell { width: calc(100% - 32px); }
+  .docs-shot figcaption { padding-inline: 16px; }
 }
 
 /* The last block of an article sits on the shell's own bottom padding. */

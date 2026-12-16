@@ -1,0 +1,97 @@
+/* One look for every public page of humanrounds.org: the home, /docs, the blog
+   and the legal pages. Loaded after public-theme.css; every rule is scoped to
+   body.lu, so the demo landing and the apps keep their own look.
+   One type family (Commissioner, 400/600), black on white, hairlines at 10% black.
+   One column: 1120px, the header, the headings, the cards and the media all start
+   on its left edge.
+   Heading scale: h1 68/64 (48/48 on phones), h2 56/64 (40/44), prose h2 32/40
+   (26/32), h3 21/24. Page-specific layout lives in landing-unslop.css, docs.css
+   and legal.css. */
+
+/* The @font-face rules (Commissioner, Manrope, IBM Plex Mono) live in fonts.css. */
+
+body.lu{
+  --paper:#fff;--paper-deep:#f5f4f3;--surface:#f5f4f3;
+  --ink:#000;--title-ink:#000;--rd-ink:#000;
+  --muted:rgba(0,0,0,.7);--line:rgba(0,0,0,.1);
+  --accent:#874f2e;--accent-deep:#874f2e;--slate:#556b82;
+  --wrap:1120px;--text:1120px;--inset:0px;
+  --rd-main:56px;--rd-sub:56px;--rd-aux:40px;
+  --lu-underline:rgba(0,0,0,.25);
+  background:#fff;background-image:none;color:#000;
+  font-family:"Commissioner",system-ui,sans-serif;font-size:18px;line-height:28px;
+}
+body.lu button,body.lu select,body.lu input{font-family:inherit}
+
+/* links: thin quiet underline */
+body.lu a{text-decoration-line:underline;text-decoration-color:var(--lu-underline);text-decoration-thickness:.025em;text-underline-offset:.25em}
+body.lu a:hover{color:#000;text-decoration-color:rgba(0,0,0,.6)}
+
+/* headings */
+body.lu h1,body.lu h2,body.lu h3{color:#000;font-weight:600;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+body.lu h1{font-size:68px;line-height:64px;letter-spacing:-1.6px;max-width:780px;margin:0}
+body.lu h2,body.lu .stories-title{font-size:56px;line-height:64px;letter-spacing:-1.6px;font-weight:600;max-width:760px;margin:0}
+body.lu h3{font-size:21px;line-height:24px;letter-spacing:0;margin:0}
+/* pages of prose: docs, blog posts, legal pages */
+body.lu{--prose:760px}
+body.lu .docs-article h1,body.lu .post-section h1,body.lu .legal-body h1{max-width:none;margin:0 0 24px}
+body.lu .docs-lead{font-size:21px;line-height:32px;margin-bottom:32px}
+body.lu .docs-article h2,body.lu .post-body h2,body.lu .legal-body h2{font-size:32px;line-height:40px;letter-spacing:-.6px;max-width:none;margin:56px 0 16px}
+body.lu .docs-article h3,body.lu .post-body h3,body.lu .legal-body h3{margin:32px 0 8px}
+body.lu .docs-article p,body.lu .post-body p,body.lu .legal-body p{font-size:18px;line-height:28px}
+
+/* blog post: the text column on the left edge, the date and the other stories beside it */
+body.lu .post-section{display:grid;grid-template-columns:minmax(0,var(--prose)) minmax(0,1fr);column-gap:80px;padding-block:56px 72px}
+body.lu .post-section>h1{grid-column:1/-1}
+body.lu .post-date{grid-column:1;margin:0 0 32px;font-size:18px;line-height:28px;color:#000}
+body.lu .post-body{grid-column:1;max-width:none}
+body.lu .post-aside{grid-column:2;grid-row:3;align-self:start;position:sticky;top:24px;display:flex;flex-direction:column;gap:12px}
+body.lu .post-more{margin:0;font-size:21px;line-height:24px;font-weight:600;letter-spacing:0;max-width:none}
+body.lu .post-more a{color:#000}
+body.lu .post-aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+body.lu .post-aside li a{color:#000}
+@media(max-width:900px){
+  body.lu .post-section{grid-template-columns:minmax(0,1fr);padding-block:32px 56px}
+  body.lu .post-aside{grid-column:1;grid-row:auto;position:static;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+}
+
+/* header: on the same column as everything else */
+body.lu .site-header{width:min(var(--text),calc(100% - 64px));min-height:72px;padding:0}
+body.lu .brand{font-family:"Commissioner",system-ui,sans-serif;font-size:21px;font-weight:500;letter-spacing:-.01em;text-decoration:none;gap:10px}
+body.lu .brand img{width:56px;height:56px}
+body.lu .site-nav{gap:26px}
+body.lu .site-nav a,body.lu .site-actions a{font-size:18px;font-weight:400;color:#000;text-decoration:none}
+body.lu .site-nav a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-color:#000;text-underline-offset:8px}
+body.lu .language-select{font:400 18px "Commissioner",system-ui,sans-serif;color:#000}
+
+body.lu .public-wrap{width:min(var(--wrap),calc(100% - 64px))}
+
+/* footer (shared script) */
+body.lu .public-footer{background:#fff;color:#000;font-family:"Commissioner",system-ui,sans-serif}
+body.lu .public-footer__inner{width:min(var(--text),calc(100% - 64px));padding-block:40px 56px;gap:16px 32px;font-size:16px;line-height:24px}
+body.lu .public-footer,body.lu .public-footer a{color:#000}
+body.lu .public-footer a{text-decoration:none}
+body.lu .public-footer a:hover{text-decoration:underline}
+body.lu .public-footer__credit,body.lu .public-footer__credit a{color:rgba(0,0,0,.7)}
+body.lu .public-footer__credit a{text-decoration:underline;text-decoration-color:var(--lu-underline)}
+body.lu .public-footer nav{gap:12px 28px}
+body.lu .docs-nav a{text-decoration:none}
+body.lu .public-footer__projects span{color:rgba(0,0,0,.7)}
+body.lu .public-footer .public-footer__projects{gap:12px 24px}
+
+@media(max-width:1359px){
+  body.lu .site-nav{gap:18px}
+  body.lu .site-nav a,body.lu .site-actions a,body.lu .language-select{font-size:16px}
+}
+@media(max-width:900px){
+  body.lu h1{font-size:48px;line-height:48px;letter-spacing:-1.2px}
+  body.lu h2,body.lu .stories-title{font-size:40px;line-height:44px;letter-spacing:-1px}
+  body.lu .docs-article h2,body.lu .post-body h2,body.lu .legal-body h2{font-size:26px;line-height:32px;letter-spacing:-.4px;margin-top:40px}
+}
+@media(max-width:760px){
+  body.lu .site-nav a,body.lu .public-menu>summary{font-size:18px}
+}
+/* One left edge for header, content and footer; narrow phones get 16px so Menu clears the wordmark. */
+@media(max-width:380px){
+  body.lu .site-header,body.lu .public-wrap,body.lu .public-footer__inner{width:calc(100% - 32px)}
+}

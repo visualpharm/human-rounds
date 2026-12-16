@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="/web/landing.css?v=1115d">
   <link rel="stylesheet" href="/web/public-footer.css?v=1115">
   <link rel="stylesheet" href="/web/public-theme.css?v=1115">
+  <link rel="stylesheet" href="/web/site.css?v=1215">
 </head>
-<body>
+<body class="lu">
   <header class="site-header site-header--bilingual">
     <a class="brand" href="/" aria-label="Human Rounds home">
       <img src="/web/human-rounds-mark.png?v=2" alt="" width="55" height="55">
@@ -54,15 +55,22 @@
   <main>
     <article class="post-section public-wrap">
       <h1 data-i18n="blogPost2Title">The doctor walks in prepared</h1>
+      <p class="post-date"><time datetime="2026-07-30" data-post-date>30 July 2026</time></p>
       <div class="post-body" data-i18n="blogPost2Body" data-i18n-html><!-- prerendered: scripts/prerender.mjs --><p>Dr. Nguyen opens today’s list before the first patient arrives.</p><p>Each row shows the patient’s name, a <strong>triage colour</strong> and a one-line summary, so he doesn’t have to dig through a file before each visit.</p><p>A new patient comes in whom he hasn’t met before. Her intake is already on the screen, with <strong>her own words</strong> recorded when she booked. Below them are a <strong>SOAP summary</strong> that the system built from her account and a <strong>differential diagnosis</strong> ranked by likelihood.</p><p>At the bottom, the system suggests tests and medication, which stay proposals until he approves them.</p><p>He examines her and talks with her, and the software plays no part in that conversation or in his judgement of what matters.</p><p>When he is done, he <strong>ticks the orders</strong> he agrees with. Some go straight to the electronic record and others are printed for the patient to take with her, and he doesn’t retype any of the data.</p><p>The screen work was done before he walked in, and he doesn’t type anything while he talks with the patient.</p><p>In Human Rounds, the AI reads the record, organises it and suggests next steps, and the doctor makes every decision.</p><p><b>Where this stands.</b> Today’s list is live at the Pinamar installation. The triage colour, the SOAP summary, the differential and the orders by checkbox are prototypes.</p><!-- /prerendered --></div>
-      <p class="post-back"><a href="/#stories" data-i18n="blogBackLink">More stories</a></p>
+      <aside class="post-aside" aria-labelledby="more-stories">
+        <h2 class="post-more" id="more-stories"><a href="/#stories" data-i18n="blogBackLink">More stories</a></h2>
+        <ul>
+          <li><a href="/blog/three-letters-to-a-cardiologist.html" data-i18n="blogPost1Title">Three letters to a cardiologist</a></li>
+          <li><a href="/blog/a-queue-that-reads-itself.html" data-i18n="blogPost3Title">A queue that reads itself</a></li>
+        </ul>
+      </aside>
     </article>
   </main>
 
   <footer data-public-footer data-lang="en"></footer>
   <script src="/web/public-footer.js?v=1115"></script>
-  <script src="/web/i18n-extra.js?v=1115"></script>
-  <script src="/web/landing.js?v=1115"></script>
+  <script src="/web/i18n-extra.js?v=1215"></script>
+  <script src="/web/landing.js?v=1215"></script>
   <script src="/web/public-theme.js?v=1115"></script>
 </body>
 </html>

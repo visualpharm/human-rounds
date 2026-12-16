@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="/web/landing.css?v=1115d">
   <link rel="stylesheet" href="/web/public-footer.css?v=1115">
   <link rel="stylesheet" href="/web/public-theme.css?v=1115">
+  <link rel="stylesheet" href="/web/site.css?v=1215">
 </head>
-<body>
+<body class="lu">
   <header class="site-header site-header--bilingual">
     <a class="brand" href="/" aria-label="Human Rounds home">
       <img src="/web/human-rounds-mark.png?v=2" alt="" width="55" height="55">
@@ -54,15 +55,22 @@
   <main>
     <article class="post-section public-wrap">
       <h1 data-i18n="blogPost3Title">A queue that reads itself</h1>
+      <p class="post-date"><time datetime="2026-07-30" data-post-date>30 July 2026</time></p>
       <div class="post-body" data-i18n="blogPost3Body" data-i18n-html><!-- prerendered: scripts/prerender.mjs --><p>Sonia starts her morning with a queue of appointment requests. Each one carries a referral order that the patient uploaded as a photo, and some of the orders are handwritten.</p><p><strong>The AI has already read every order</strong> overnight, handwritten ones included. It checks that the date is valid, that the doctor’s licence is current and that the name on the order matches the patient’s account.</p><p>For each request, the AI proposes to <strong>accept or reject</strong> it and gives the reason, so Sonia reviews the proposals instead of the photos.</p><p>She <strong>rejects two</strong> requests, one because the order has expired and one because the name doesn’t match, and she <strong>approves the rest</strong>.</p><p>Each rejected patient gets a notification with <strong>the next step attached</strong>: a link to upload a corrected order, or the right service with its next free slots.</p><p>The approved patients get a reminder the day before their visit and <strong>answer YES or NO</strong>. A NO frees the slot, and it is <strong>offered to the next patient on the waitlist</strong>.</p><p>Sonia still makes the final call on every request, and she spends her morning on those decisions instead of deciphering handwriting and checking licence numbers.</p><p><b>Where this stands.</b> All of this is live at the Pinamar installation.</p><!-- /prerendered --></div>
-      <p class="post-back"><a href="/#stories" data-i18n="blogBackLink">More stories</a></p>
+      <aside class="post-aside" aria-labelledby="more-stories">
+        <h2 class="post-more" id="more-stories"><a href="/#stories" data-i18n="blogBackLink">More stories</a></h2>
+        <ul>
+          <li><a href="/blog/three-letters-to-a-cardiologist.html" data-i18n="blogPost1Title">Three letters to a cardiologist</a></li>
+          <li><a href="/blog/the-doctor-walks-in-prepared.html" data-i18n="blogPost2Title">The doctor walks in prepared</a></li>
+        </ul>
+      </aside>
     </article>
   </main>
 
   <footer data-public-footer data-lang="en"></footer>
   <script src="/web/public-footer.js?v=1115"></script>
-  <script src="/web/i18n-extra.js?v=1115"></script>
-  <script src="/web/landing.js?v=1115"></script>
+  <script src="/web/i18n-extra.js?v=1215"></script>
+  <script src="/web/landing.js?v=1215"></script>
   <script src="/web/public-theme.js?v=1115"></script>
 </body>
 </html>

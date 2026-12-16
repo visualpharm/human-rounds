@@ -86,8 +86,17 @@
     });
     // a click near either edge of the slide turns it, like the arrows; the
     // zone is a fifth of the width and never narrower than a 44px finger
+    // a drag that ends as a click (a mouse drag, or a short swipe the
+    // browser still reports as a tap) has already moved the slide: it must
+    // not turn it a second time
+    // (a glide we started ourselves — autoplay, a previous tap — also moves
+    // scrollLeft, so that motion is not a drag and the tap still counts)
+    var px = 0, py = 0, startLeft = 0, gliding = false;
+    track.addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; startLeft = track.scrollLeft; gliding = !!moving; }, { passive: true });
     track.addEventListener('click', function (e) {
       if (!e.target.closest || e.target.closest('figcaption')) return;
+      if (Math.abs(e.clientX - px) > 10 || Math.abs(e.clientY - py) > 10) return;
+      if (!gliding && !moving && Math.abs(track.scrollLeft - startLeft) > 4) return;
       var sel = window.getSelection && window.getSelection();
       if (sel && String(sel)) return;
       var box = track.getBoundingClientRect();

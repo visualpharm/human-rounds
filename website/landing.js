@@ -11,8 +11,8 @@
       navContact: 'Contact',
       language: 'Español',
 
-      heroTitle: 'AI that handles bookings and paperwork for hospitals and clinics',
-      heroLead: 'Human Rounds books appointments, reads <a href="/docs/referral-orders">referral orders</a> and enters each visit in the <a href="/docs/health-record-handoff">health record</a>, so staff no longer type these by hand. Staff check and confirm each step. Hospital de Pinamar in Argentina uses it today. There is no licence fee.',
+      heroTitle: 'Bookings and paperwork, done by AI',
+      heroLead: 'For hospitals, clinics and health centres, Human Rounds books appointments, reads <a href="/docs/referral-orders">referral orders</a> and enters each visit in the <a href="/docs/health-record-handoff">health record</a>, so staff no longer type these by hand. Staff check and confirm each step. Hospital de Pinamar in Argentina uses it today. There is no licence fee.',
       heroLinkDemo: 'Live demo',
       heroLinkOpenSource: 'GitHub',
       heroLinkDocs: 'Docs',
@@ -36,7 +36,7 @@
       heroS3T3: 'Pregnant for a while',
       heroS3T4: 'Book prenatal check-up',
 
-      connTitle: 'Works with the health systems your country already uses',
+      connTitle: 'Works with your country’s health systems',
       connTabsLabel: 'Connectors, desk and doctor, AI',
       connTabConnectors: 'Connectors',
       connTabDesk: 'Desk and doctor',
@@ -82,7 +82,7 @@
       connAiDni: 'Sign-up from a DNI photo',
       connAiDniWhat: 'Fills in the registration from a photo of the document',
 
-      flowTitle: 'What Human Rounds does for patients, the hospital and its staff',
+      flowTitle: 'For patients, hospitals and staff',
       flowIntro: 'Today patients wait on the phone for an appointment, desk staff retype referral orders, and doctors sometimes open the health record and find the visit missing. Human Rounds does this typing for them, and staff confirm each step.',
       pillarPatientTitle: 'For patients',
       pillarPatientFact1: 'Patients find a service by typing its first 3 letters, in any of 10 languages',
@@ -191,13 +191,13 @@
 
       invitationsTitle: 'Who this is for',
       inviteOrgRole: 'Hospitals, clinics and health centres',
-      inviteOrgText: 'Human Rounds takes over booking, the review of referral orders and the entry of visits into the health record. There is no licence fee, and it runs on your own server, so your data stays with you.',
+      inviteOrgText: 'Human Rounds takes over booking, the review of referral orders and the entry of visits into the health record. It runs on your own server, so your data stays with you.',
       inviteOrgFact2: 'The first installation runs at Hospital de Pinamar in Argentina.',
       inviteDevRole: 'Developers',
       inviteDevText: 'Identity, coverage and health-record connectors are separate modules, so you can add your region’s systems with a pull request.',
       inviteDevFact2: 'The application code is published module by module after a privacy and security review.',
       inviteFundRole: 'Donors and grant organisations',
-      inviteFundText: 'Grants pay for making the system more reliable, for independent clinical validation and for the next pilots. Because there is no licence fee, each clinic pays only for its own server, and the same grant reaches more clinics.',
+      inviteFundText: 'Grants pay for making the system more reliable, for independent clinical validation and for the next pilots. Each clinic pays only for its own server, so the same grant reaches more clinics.',
       inviteContact: 'Contact',
       contactTitle: 'Contact us',
       contactText: 'Tell us which manual work delays care in your hospital or clinic. To discuss an installation, a pilot or funding, write to the project lead on WhatsApp or by email. Please report bugs and code questions on GitHub.',
@@ -212,8 +212,8 @@
       navContact: 'Contacto',
       language: 'English',
 
-      heroTitle: 'IA que se ocupa de los turnos y el papeleo en hospitales y clínicas',
-      heroLead: 'Human Rounds da turnos, lee las <a href="/docs/referral-orders">órdenes de derivación</a> y carga cada consulta en la <a href="/docs/health-record-handoff">historia clínica</a>, así el equipo ya no lo tipea a mano. El equipo revisa y confirma cada paso. Hoy lo usa el Hospital de Pinamar, en Argentina. No tiene costo de licencia.',
+      heroTitle: 'Turnos y papeleo, a cargo de la IA',
+      heroLead: 'En hospitales, clínicas y centros de salud, Human Rounds da turnos, lee las <a href="/docs/referral-orders">órdenes de derivación</a> y carga cada consulta en la <a href="/docs/health-record-handoff">historia clínica</a>, así el equipo ya no lo tipea a mano. El equipo revisa y confirma cada paso. Hoy lo usa el Hospital de Pinamar, en Argentina. No tiene costo de licencia.',
       heroLinkDemo: 'Demo en vivo',
       heroLinkOpenSource: 'GitHub',
       heroLinkDocs: 'Docs',
@@ -237,7 +237,7 @@
       heroS3T3: 'Ya llevo un tiempo',
       heroS3T4: 'Reservar control prenatal',
 
-      connTitle: 'Funciona con los sistemas de salud que ya usa tu país',
+      connTitle: 'Funciona con los sistemas de salud de tu país',
       connTabsLabel: 'Conectores, mostrador y médico, IA',
       connTabConnectors: 'Conectores',
       connTabDesk: 'Mostrador y médico',
@@ -283,7 +283,7 @@
       connAiDni: 'Registro con foto del DNI',
       connAiDniWhat: 'Completa el registro a partir de la foto del documento',
 
-      flowTitle: 'Qué hace Human Rounds por los pacientes, el hospital y su equipo',
+      flowTitle: 'Para pacientes, hospitales y equipos',
       flowIntro: 'Hoy los pacientes esperan al teléfono para conseguir un turno, el mostrador vuelve a tipear las órdenes y a veces el médico abre la historia clínica y la consulta no está. Human Rounds hace esa carga y el equipo confirma cada paso.',
       pillarPatientTitle: 'Para los pacientes',
       pillarPatientFact1: 'El paciente encuentra un servicio escribiendo sus primeras 3 letras, en cualquiera de 10 idiomas',
@@ -392,13 +392,13 @@
 
       invitationsTitle: 'Para quién es',
       inviteOrgRole: 'Hospitales, clínicas y centros de salud',
-      inviteOrgText: 'Human Rounds se ocupa de los turnos, la revisión de las órdenes de derivación y la carga de las consultas en la historia clínica. No tiene costo de licencia y corre en tu propio servidor, así que los datos quedan con vos.',
+      inviteOrgText: 'Human Rounds se ocupa de los turnos, la revisión de las órdenes de derivación y la carga de las consultas en la historia clínica. Corre en tu propio servidor, así que los datos quedan con vos.',
       inviteOrgFact2: 'La primera instalación funciona en el Hospital de Pinamar, en Argentina.',
       inviteDevRole: 'Desarrolladores',
       inviteDevText: 'Los conectores de identidad, cobertura e historia clínica son módulos separados, así que podés sumar los sistemas de tu región con un pull request.',
       inviteDevFact2: 'El código de la aplicación se publica módulo por módulo, después de una revisión de privacidad y seguridad.',
       inviteFundRole: 'Donantes y organizaciones de subsidios',
-      inviteFundText: 'Los subsidios pagan que el sistema sea más confiable, la validación clínica independiente y los próximos pilotos. Como no hay costo de licencia, cada centro paga sólo su servidor y el mismo subsidio llega a más centros.',
+      inviteFundText: 'Los subsidios pagan que el sistema sea más confiable, la validación clínica independiente y los próximos pilotos. Cada centro paga sólo su servidor, así el mismo subsidio llega a más centros.',
       inviteContact: 'Contacto',
       contactTitle: 'Escribinos',
       contactText: 'Contanos qué trabajo manual demora la atención en tu hospital o clínica. Para hablar de una instalación, un piloto o financiamiento, escribile al responsable del proyecto por WhatsApp o por email. Los errores y las preguntas sobre el código, por favor, en GitHub.',
@@ -455,6 +455,18 @@
     return 'en'; // fallback
   }
 
+  // Blog post dates are written once as ISO in datetime=, shown in the reader's language.
+  function syncPostDates(lang) {
+    var dates = document.querySelectorAll('time[data-post-date]');
+    for (var i = 0; i < dates.length; i++) {
+      var iso = dates[i].getAttribute('datetime');
+      try {
+        dates[i].textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+          .format(new Date(iso + 'T12:00:00Z'));
+      } catch {}
+    }
+  }
+
   function setLanguage(lang) {
     // Merge translations from HR_COPY if available
     if (window.HR_COPY && window.HR_COPY[lang] && window.HR_COPY[lang].landing) {
@@ -486,6 +498,7 @@
     try { localStorage.setItem('human-rounds-language', lang); } catch {}
     syncDemoLinks(lang);
     syncLocalizedShots(lang);
+    syncPostDates(lang);
     fitSlideText();
     window.dispatchEvent(new CustomEvent('human-rounds:language', { detail: { lang: lang } }));
   }

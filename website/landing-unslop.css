@@ -1,44 +1,8 @@
-/* Home page, flat restyle. Loaded after landing-redesign.css on the landing page only
-   (everything is scoped to body.lu, so docs, blog and the legal pages keep their look).
-   One type family (Commissioner, 400/600), one neutral surface (#f5f4f3), black on white,
-   hairlines at 10% black, radius 8 for cards, 24 for the big blocks, pills for buttons.
-   Layout: text column 1120px, cards and media 1280px, so cards stick out 80px on each side. */
+/* Home page sections. Loaded after site.css (the shared look of every public page:
+   tokens, type, header, footer, one 1120px column) on the landing page only.
+   Radius 8 for cards, 24 for the big blocks, pills for buttons. Headings, cards,
+   pictures and tables all start on the column's left edge. */
 
-/* The @font-face rules (Commissioner, Manrope, IBM Plex Mono) live in fonts.css, shared by every page. */
-
-body.lu{
-  --paper:#fff;--paper-deep:#f5f4f3;--surface:#f5f4f3;
-  --ink:#000;--title-ink:#000;--rd-ink:#000;
-  --muted:rgba(0,0,0,.7);--line:rgba(0,0,0,.1);
-  --accent:#874f2e;--accent-deep:#874f2e;--slate:#556b82;
-  --wrap:1280px;--text:1120px;--inset:80px;
-  --rd-main:56px;--rd-sub:56px;--rd-aux:40px;
-  --lu-underline:rgba(0,0,0,.25);
-  background:#fff;color:#000;
-  font-family:"Commissioner",system-ui,sans-serif;font-size:18px;line-height:28px;
-}
-body.lu button,body.lu select,body.lu input{font-family:inherit}
-
-/* links: thin quiet underline, as in the design */
-body.lu a{text-decoration-line:underline;text-decoration-color:var(--lu-underline);text-decoration-thickness:.025em;text-underline-offset:.25em}
-body.lu a:hover{color:#000;text-decoration-color:rgba(0,0,0,.6)}
-
-/* headings */
-body.lu h1,body.lu h2,body.lu h3{color:#000;font-weight:600;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
-body.lu h1{font-size:68px;line-height:64px;letter-spacing:-1.6px;max-width:780px;margin:0}
-body.lu h2,body.lu .stories-title{font-size:56px;line-height:64px;letter-spacing:-1.6px;font-weight:600;max-width:760px;margin:0}
-body.lu h3{font-size:21px;line-height:24px;letter-spacing:0;margin:0}
-
-/* header: same 1120 column as the text */
-body.lu .site-header{width:min(var(--text),calc(100% - 64px));min-height:72px;padding:0}
-body.lu .brand{font-family:"Commissioner",system-ui,sans-serif;font-size:21px;font-weight:500;letter-spacing:-.01em;text-decoration:none;gap:10px}
-body.lu .brand img{width:56px;height:56px}
-body.lu .site-nav{gap:26px}
-body.lu .site-nav a,body.lu .site-actions a{font-size:18px;font-weight:400;color:#000;text-decoration:none}
-body.lu .language-select{font:400 18px "Commissioner",system-ui,sans-serif;color:#000}
-
-/* section skeleton: heading sits on the text column, content on the wide one */
-body.lu .public-wrap{width:min(var(--wrap),calc(100% - 64px))}
 body.lu .section-intro{max-width:none;margin:0;padding-inline:var(--inset)}
 body.lu .section-intro p{font-size:21px;line-height:32px;color:#000;margin:12px 0 0;max-width:none}
 
@@ -48,10 +12,8 @@ body.lu .hero-copy{padding-inline:var(--inset);max-width:none}
 body.lu .hero-lead{font-size:21px;line-height:32px;color:#000;max-width:940px;margin:24px 0 0}
 body.lu .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:40px 0 56px}
 body.lu .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 28px;border-radius:999px;font-size:18px;line-height:32px;font-weight:400;text-decoration:none;white-space:nowrap;border:1px solid transparent}
-body.lu .hero-links a.btn--primary,body.lu .invitations-section .invite-card:first-child .invite-links a:first-child{background:#000;color:#fff;border-color:#000}
+body.lu .hero-links a.btn--primary{background:#000;color:#fff;border-color:#000}
 body.lu .hero-links{column-gap:28px}
-body.lu .hero-links-quiet{display:inline-flex;flex-wrap:nowrap;align-items:center;column-gap:inherit;white-space:nowrap}
-body.lu .hero-link-quiet{display:inline-flex;align-items:center;min-height:48px;font-size:18px;font-weight:400;color:#000}
 body.lu .hero-shots{margin:0}
 /* hero slides: the pictures stand on the page itself, no card behind them;
    their margin is drawn into the picture (scripts/hero-slides.mjs) */
@@ -193,7 +155,6 @@ body.lu .invite-facts li{padding-left:0;text-wrap:pretty}
 body.lu .invite-facts li::before{content:none}
 body.lu .invite-links{margin-top:auto;padding-top:12px;gap:8px 28px;align-items:center}
 body.lu .invite-links a{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;border-radius:0;font-size:18px;line-height:32px;font-weight:400;color:#000}
-body.lu .invitations-section .invite-card:first-child .invite-links a:first-child{padding:8px 28px;border:1px solid #000;border-radius:999px;text-decoration:none}
 
 /* contact: black panel */
 body.lu .contact-section{width:auto;max-width:none;margin:56px 0 0;background:#000;color:#fff;border-radius:24px;padding:104px max(32px,calc((100% - var(--text))/2))}
@@ -205,24 +166,7 @@ body.lu .contact-links li:first-child a{background:#fff;color:#000;border-color:
 body.lu .contact-links img{width:22px;height:22px;filter:invert(1)}
 body.lu .contact-links li:first-child img{filter:none}
 
-/* footer (shared script, styled here for the landing page only) */
-body.lu .public-footer{background:#fff;color:#000;font-family:"Commissioner",system-ui,sans-serif}
-body.lu .public-footer__inner{width:min(var(--text),calc(100% - 64px));padding-block:40px 56px;gap:16px 32px;font-size:16px;line-height:24px}
-body.lu .public-footer,body.lu .public-footer a{color:#000}
-body.lu .public-footer a{text-decoration:none}
-body.lu .public-footer a:hover{text-decoration:underline}
-body.lu .public-footer__credit,body.lu .public-footer__credit a{color:rgba(0,0,0,.7)}
-body.lu .public-footer__credit a{text-decoration:underline;text-decoration-color:var(--lu-underline)}
-body.lu .public-footer nav{gap:12px 28px}
-body.lu .public-footer__projects span{color:rgba(0,0,0,.7)}
-body.lu .public-footer .public-footer__projects{gap:12px 24px}
-
 /* narrower screens */
-@media(max-width:1359px){
-  body.lu{--inset:40px}
-  body.lu .site-nav{gap:18px}
-  body.lu .site-nav a,body.lu .site-actions a,body.lu .language-select{font-size:16px}
-}
 @media(max-width:1180px){
   body.lu .system-flow--tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   body.lu .kanban-column--live .kanban-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -230,14 +174,11 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
   body.lu .market-pitch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 }
 @media(max-width:900px){
-  body.lu{--inset:0px}
   /* the pictures run edge to edge of the screen; the caption keeps the text column.
      100vw counts a classic scrollbar, so the page clips that sliver sideways */
   html:has(body.lu),body.lu{overflow-x:clip}
   body.lu .hero-shots{margin-inline:calc(50% - 50vw)}
   body.lu .hero-slide figcaption{padding-inline:32px;text-align:left}
-  body.lu h1{font-size:48px;line-height:48px;letter-spacing:-1.2px}
-  body.lu h2,body.lu .stories-title{font-size:40px;line-height:44px;letter-spacing:-1px}
   body.lu .kanban{grid-template-columns:1fr}
   body.lu .kanban-column--live .kanban-cards{grid-template-columns:1fr}
   body.lu .comparison-grid{grid-template-columns:1fr;gap:32px}
@@ -248,10 +189,6 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
   body.lu .contact-section{padding:72px 32px}
   body.lu .band--dark{padding:40px 0 48px}
   body.lu .band--dark .market-section{padding-inline:0}
-}
-@media(max-width:760px){
-  body.lu .site-header{width:calc(100% - 32px)}
-  body.lu .site-nav a,body.lu .public-menu>summary{font-size:18px}
 }
 @media(max-width:640px){
   body.lu .hero{padding-top:24px}
@@ -264,7 +201,6 @@ body.lu .public-footer .public-footer__projects{gap:12px 24px}
   /* stacked contacts share one width */
   body.lu .contact-links{display:grid;grid-template-columns:1fr}
   body.lu .contact-links a{width:100%;justify-content:flex-start}
-  body.lu .public-footer__inner{width:calc(100% - 48px)}
 }
 
 /* three pillars: patient / hospital / staff (Luma-style value blocks) */

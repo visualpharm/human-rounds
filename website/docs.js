@@ -41,7 +41,7 @@
   /* One screenshot per page, so the lightbox opens with no prev/next controls
      (photo-zoom's single-photo rule). A page that ever gets a second shot must
      give both the same data-photozoom-group. */
-  var V = '?v=1212'; /* one cache version for every docs picture */
+  var V = '?v=1215'; /* one cache version for every docs picture */
   /* A phone gets the same mockup rendered at 390 px (name-phone[-es].png), so the
      text in it stays readable; the zoom keeps the full desktop picture. */
   function shot(file, alt, caption) {
@@ -217,7 +217,7 @@
         lead: 'How a patient gets an appointment, from the first letters they type to the reminder the day before.',
         status: 'Live at the Pinamar installation.',
         body:
-          shot('booking.png', 'The patient picking an appointment slot', '') +
+          shot('booking.png', 'Cardiology doctors, each with the first free time and More times', '') +
           '<h2>Finding the service</h2>' +
           '<p>The patient types what they are looking for, and the search answers from the first letters, across the hospital and every health centre at once. It matches on word roots, so <i>cardio</i> finds cardiology and <i>traumato</i> finds traumatology, and it searches specialties, service names and the professionals themselves.</p>' +
           '<p>What it never does is invent an option. A service that is attended first-come-first-served is labelled as such and leads to its opening hours instead of a calendar. A service the installation does not offer says so and points at the ones it does.</p>' +
@@ -255,7 +255,6 @@
         lead: 'Everything patients ask for arrives in one list in the staff panel. The AI reads each request first, and the staff make every decision.',
         status: 'Live at the Pinamar installation.',
         body:
-          '<h2>Requests</h2>' +
           shot('referral-orders.png', 'The Requests list, with the AI’s reading of each referral order') +
           '<p>Every request lands in one list, oldest first, with the AI’s reading of the referral order already attached: what study it asks for, which specialty it belongs to, whether the professional’s signature and licence are there. The person at the desk approves, rejects, or edits and then approves.</p>' +
           '<p>Approving a request books the appointment, sends it to the health record and emails the patient. If the health record is down, the booking and the email still happen, and the record receives the appointment later. Detail: <a href="/docs/health-record-handoff">Health-record handoff</a>.</p>' +
@@ -542,7 +541,7 @@
         lead: 'Cómo un paciente consigue un turno, desde las primeras letras que tipea hasta el recordatorio del día anterior.',
         status: 'Funcionando en la instalación de Pinamar.',
         body:
-          shot('booking-es.png', 'El paciente eligiendo un horario', '') +
+          shot('booking-es.png', 'Médicos de cardiología, cada uno con su primer horario libre y Más horarios', '') +
           '<h2>Encontrar el servicio</h2>' +
           '<p>El paciente escribe lo que busca y la búsqueda contesta desde las primeras letras, en el hospital y en todos los centros de salud a la vez. Compara raíces de palabra, así <i>cardio</i> encuentra cardiología y <i>traumato</i> encuentra traumatología, y busca en especialidades, en nombres de servicio y en los profesionales.</p>' +
           '<p>Lo que nunca hace es inventar una opción. Un servicio por orden de llegada aparece dicho así y lleva a los horarios de atención en lugar de un calendario. Un servicio que la instalación no ofrece lo dice y muestra los que sí.</p>' +
@@ -580,7 +579,6 @@
         lead: 'Todo lo que piden los pacientes llega a una sola lista en el panel del equipo. La IA lee primero cada pedido, y el equipo toma todas las decisiones.',
         status: 'Funcionando en la instalación de Pinamar.',
         body:
-          '<h2>Solicitudes</h2>' +
           shot('referral-orders-es.png', 'La lista de Solicitudes, con la lectura de la IA de cada orden') +
           '<p>Cada solicitud cae en una sola lista, la más vieja primero, con la lectura de la orden ya hecha al lado: qué estudio pide, a qué especialidad corresponde, si están la firma y la matrícula del profesional. La persona de la ventanilla aprueba, rechaza, o corrige y aprueba.</p>' +
           '<p>Al aprobar una solicitud se da el turno, se envía a la historia clínica y se le avisa al paciente por mail. Si la historia clínica está caída, el turno y el aviso salen igual, y la historia recibe el turno más tarde. Detalle: <a href="/docs/health-record-handoff">Envío a la historia clínica</a>.</p>' +
