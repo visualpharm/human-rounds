@@ -58,9 +58,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a connector, workflow m
 
 ## Author and licence
 
-Human Rounds is built by [Generated Media, Inc.](https://generated.photos)
+Human Rounds is built by [Alvira SAS](https://alvira.com.ar/)
 
-Copyright © 2026 Generated Media, Inc.
+Copyright © 2026 Alvira SAS
 
 - Documentation, roadmap and website source: Apache License 2.0, see [LICENSE](LICENSE).
 - Application code: GNU AGPL-3.0, published module by module after privacy and security review. Each published module carries its own licence notice.
