@@ -15,18 +15,19 @@ body.lu .btn{display:inline-flex;align-items:center;justify-content:center;min-h
 body.lu .hero-links a.btn--primary{background:#000;color:#fff;border-color:#000}
 body.lu .hero-links{column-gap:28px}
 body.lu .hero-shots{margin:0}
-/* hero slides: the pictures stand on the page itself, no card behind them;
-   their margin is drawn into the picture (scripts/hero-slides.mjs) */
+/* hero slides: a thin frame around the picture only; the caption and the
+   switcher sit right under it as one block (the box hugs the drawing, see
+   scripts/hero-slides.mjs) */
 body.lu .hero-shot{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-body.lu .hero-slide{margin:0;min-width:0}
-body.lu .hero-slide svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
-body.lu .hero-slide figcaption{margin:20px auto 0;padding-inline:var(--inset);max-width:52em;text-align:center;font-size:18px;line-height:28px;color:#000;text-wrap:pretty}
+body.lu .hero-slide{margin:0;min-width:0;padding-inline:var(--inset)}
+body.lu .hero-slide svg{display:block;width:100%;max-width:1120px;height:auto;aspect-ratio:1650/1031;margin-inline:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper-deep)}
+body.lu .hero-slide figcaption{margin:12px auto 0;max-width:52em;text-align:center;font-size:18px;line-height:28px;color:#000;text-wrap:pretty}
 
 /* carousel (lib/carousel.js): one slide per screen, swipe, arrows, dots, keys */
 body.lu .carousel-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 body.lu .carousel-track::-webkit-scrollbar{display:none}
 body.lu .carousel-track>[data-carousel-slide]{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-body.lu .carousel-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px}
+body.lu .carousel-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:0}
 body.lu .carousel-arrow{appearance:none;border:0;padding:0;width:48px;height:48px;border-radius:50%;background:var(--paper-deep);color:#000;display:grid;place-items:center;cursor:pointer}
 body.lu .carousel-arrow::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
 body.lu [data-carousel-prev]{--arrow:url(/web/icons/chevron-left.svg?v=1213)}
@@ -178,7 +179,8 @@ body.lu .contact-links li:first-child img{filter:none}
      100vw counts a classic scrollbar, so the page clips that sliver sideways */
   html:has(body.lu),body.lu{overflow-x:clip}
   body.lu .hero-shots{margin-inline:calc(50% - 50vw)}
-  body.lu .hero-slide figcaption{padding-inline:32px;text-align:left}
+  body.lu .hero-slide{padding-inline:16px}
+  body.lu .hero-slide figcaption{padding-inline:8px}
   body.lu .kanban{grid-template-columns:1fr}
   body.lu .kanban-column--live .kanban-cards{grid-template-columns:1fr}
   body.lu .comparison-grid{grid-template-columns:1fr;gap:32px}
