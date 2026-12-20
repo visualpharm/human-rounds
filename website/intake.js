@@ -594,8 +594,8 @@ function renderEstimate(slot, mine) {
   const { ahead, waitMin, expectedAt } = mine;
   const line = ahead === 0
     ? 'Sos el próximo. Te llamarán en breve.'
-    : `Hay ${ahead} ${ahead === 1 ? 'persona' : 'personas'} antes que vos, espera ~${waitMin} min` +
-      (expectedAt ? `, te atenderían cerca de las ${expectedAt}.` : '.');
+    : `Hay ${ahead} ${ahead === 1 ? 'persona' : 'personas'} antes que vos. La espera es de ~${waitMin} min` +
+      (expectedAt ? ` y te atenderían cerca de las ${expectedAt}.` : '.');
   const card = el('div', { class: 'card', style: 'margin-top:12px' },
     el('div', { class: 'est-line' }, line));
   // Long wait → offer to step out + a (simulated) WhatsApp heads-up.

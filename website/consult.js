@@ -66,9 +66,9 @@ function header() {
   const bits = [el('span', { class: `triage t-${t}` }, t)];
   if (p.dni) bits.push(el('span', { class: 'small muted' }, `DNI ${p.dni}`));
   if (intake.coverage && intake.coverage.obraSocial)
-    bits.push(el('span', { class: 'small muted' }, `${intake.coverage.obraSocial}`));
+    bits.push(el('span', { class: 'small muted' }, intake.coverage.obraSocial));
   return el('div', { style: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 14px' },
-    el('h2', { style: 'margin:0' }, `${name}${p.age != null ? ', ' + p.age + 'a' : ''}`), ...bits);
+    el('h2', { style: 'margin:0' }, `${name}${p.age != null ? ' (' + p.age + 'a)' : ''}`), ...bits);
 }
 
 // ---- LEFT: AI brief (bulleted) --------------------------------------------

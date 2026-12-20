@@ -34,7 +34,7 @@
   // Connectors every installation has, whatever the country.
   var GLOBAL = [
     { name: 'WhatsApp', what: 'connWhatsappWhat', icon: 'conversation', logo: 'whatsapp.svg', status: 'live' },
-    { name: 'Email, Mailgun, Mailjet', what: 'connEmailWhat', icon: 'new-post', status: 'live' }
+    { name: 'Email (Mailgun, Mailjet)', what: 'connEmailWhat', icon: 'new-post', status: 'live' }
   ];
 
   // [role, name, status, logo file or null]. live | progress | planned.
