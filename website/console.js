@@ -122,7 +122,7 @@ function draw() {
   const waiting = rows.filter((r) => r.status !== 'done').length;
   const done = rows.length - waiting;
   document.getElementById('count').textContent =
-    `${waiting} en espera${done ? ` · ${done} atendido${done > 1 ? 's' : ''}` : ''}`;
+    `${waiting} en espera${done ? `, ${done} atendido${done > 1 ? 's' : ''}` : ''}`;
   document.getElementById('empty').style.display = vis.length ? 'none' : 'block';
   table.style.display = vis.length ? '' : 'none';
 }

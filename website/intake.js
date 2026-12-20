@@ -52,7 +52,7 @@ function renderCost() {
   if (!bar) { bar = el('div', { id: 'costbar', class: 'costbar' }); document.body.appendChild(bar); }
   const base = `Voz: ${fmtUsd(cost.usd)}`;
   bar.textContent = DEBUG
-    ? base + ' · ' + cost.items.map((i) => `${i.label} ${fmtUsd(i.usd)}`).join(' · ')
+    ? base + ', ' + cost.items.map((i) => `${i.label} ${fmtUsd(i.usd)}`).join(', ')
     : base;
   bar.hidden = cost.usd <= 0 && !DEBUG;
 }
@@ -594,8 +594,8 @@ function renderEstimate(slot, mine) {
   const { ahead, waitMin, expectedAt } = mine;
   const line = ahead === 0
     ? 'Sos el próximo. Te llamarán en breve.'
-    : `Hay ${ahead} ${ahead === 1 ? 'persona' : 'personas'} antes que vos · espera ~${waitMin} min` +
-      (expectedAt ? ` · te atenderían cerca de las ${expectedAt}.` : '.');
+    : `Hay ${ahead} ${ahead === 1 ? 'persona' : 'personas'} antes que vos, espera ~${waitMin} min` +
+      (expectedAt ? `, te atenderían cerca de las ${expectedAt}.` : '.');
   const card = el('div', { class: 'card', style: 'margin-top:12px' },
     el('div', { class: 'est-line' }, line));
   // Long wait → offer to step out + a (simulated) WhatsApp heads-up.

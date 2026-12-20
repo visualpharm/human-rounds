@@ -34,14 +34,14 @@
   // Connectors every installation has, whatever the country.
   var GLOBAL = [
     { name: 'WhatsApp', what: 'connWhatsappWhat', icon: 'conversation', logo: 'whatsapp.svg', status: 'live' },
-    { name: 'Email · Mailgun, Mailjet', what: 'connEmailWhat', icon: 'new-post', status: 'live' }
+    { name: 'Email, Mailgun, Mailjet', what: 'connEmailWhat', icon: 'new-post', status: 'live' }
   ];
 
   // [role, name, status, logo file or null]. live | progress | planned.
   var COUNTRIES = {
     AR: [
-      ['identity', 'RENAPER · Mi Argentina', 'progress', 'renaper.png'],
-      ['coverage', 'PUCO · SISA', 'live'],
+      ['identity', 'RENAPER, Mi Argentina', 'progress', 'renaper.png'],
+      ['coverage', 'PUCO, SISA', 'live'],
       ['licenses', 'REFEPS', 'live'],
       ['emr', 'HSI', 'live', 'hsi.png'],
       ['regional', 'Mi Salud Digital', 'progress'],
@@ -72,7 +72,7 @@
     ],
     GB: [
       ['identity', 'NHS Number', 'planned', 'nhs.svg'], ['coverage', 'NHS', 'planned', 'nhs.svg'],
-      ['licenses', 'GMC', 'planned', 'gmc.svg'], ['emr', 'NHS Spine · HL7 FHIR', 'planned', 'hl7fhir.png']
+      ['licenses', 'GMC', 'planned', 'gmc.svg'], ['emr', 'NHS Spine, HL7 FHIR', 'planned', 'hl7fhir.png']
     ],
     ID: [
       ['identity', 'NIK', 'planned'], ['coverage', 'BPJS Kesehatan', 'planned'],
