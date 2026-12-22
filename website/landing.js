@@ -82,10 +82,10 @@
       connAiDni: 'Sign-up from a DNI photo',
       connAiDniWhat: 'Fills in the registration from a photo of the document',
 
-      flowTitle: 'For patients, hospitals and staff',
-      flowIntro: 'Today patients wait on the phone for an appointment, desk staff retype referral orders, and doctors sometimes open the health record and find the visit missing. Human Rounds does this typing for them, and staff confirm each step.',
+      flowTitle: 'How it works',
+      flowIntro: 'Today patients wait on the phone for an appointment, desk staff retype referral orders, and doctors sometimes open the health record and find the visit missing.',
       pillarPatientTitle: 'For patients',
-      pillarPatientFact1: 'Patients find a service by typing its first 3 letters, in any of 10 languages',
+      pillarPatientFact1: 'The site works in 10 languages',
       pillarPatientFact2: 'Patients book on the website or on WhatsApp',
       pillarPatientFact3: 'One site lists over 100 services, over 80 doctors and 11 care sites',
       pillarHospitalTitle: 'For the hospital',
@@ -139,13 +139,8 @@
       storiesTitle: 'How people use it',
 
       story1Title: 'A patient finds a cardiologist by typing three letters',
-      story1Para1: 'A patient types 3 letters and sees which health centre has a cardiologist, and when.',
-
       story2Title: 'Doctors start the day with a prepared patient list',
-      story2Para1: 'The doctor opens today’s list before the first patient arrives, with each referral order attached.',
-
       story3Title: 'The AI reads referral orders before the desk reviews them',
-      story3Para1: 'Referral orders often arrive as photos of handwritten paper. The AI reads each one, and the desk approves or rejects it.',
 
       blogPost1Title: 'Three letters to a cardiologist',
       blogPost1Body:
@@ -187,11 +182,10 @@
       update2Text: '<b><a href="/docs/scan-to-register">Scan-to-register</a>, prototype.</b> A document camera reads an ID and insurance credential, fills the health record, and learns unfamiliar QR formats for the next patient.',
       update3Text: '<b><a href="/docs/health-record-handoff">Health-record handoff during outages</a>.</b> When the clinical record is offline, registrations wait in a local queue and are sent automatically once it is back.',
       update6Text: '<b>Identity claims.</b> Signing up with an ID number that already has an account opens a claim the front desk confirms or rejects, and an unverified account sees no clinical data (appointments, calendar, lab results) until it is confirmed.',
-      update4Text: '<b>Clinical summary concept.</b> A new section on this page compares a typical AI clinical note, which is mostly text, with our design for a clearer summary with icons, flags and combined trend charts. It is a concept with fictional data and is not in the product yet.',
 
       invitationsTitle: 'Who this is for',
       inviteOrgRole: 'Hospitals, clinics and health centres',
-      inviteOrgText: 'Human Rounds takes over booking, the review of referral orders and the entry of visits into the health record. It runs on your own server, so your data stays with you.',
+      inviteOrgText: 'Human Rounds runs on your own server, so your data stays with you.',
       inviteOrgFact2: 'The first installation runs at Hospital de Pinamar in Argentina.',
       inviteDevRole: 'Developers',
       inviteDevText: 'Identity, coverage and health-record connectors are separate modules, so you can add your region’s systems with a pull request.',
@@ -283,10 +277,10 @@
       connAiDni: 'Registro con foto del DNI',
       connAiDniWhat: 'Completa el registro a partir de la foto del documento',
 
-      flowTitle: 'Para pacientes, hospitales y equipos',
-      flowIntro: 'Hoy los pacientes esperan al teléfono para conseguir un turno, el mostrador vuelve a tipear las órdenes y a veces el médico abre la historia clínica y la consulta no está. Human Rounds hace esa carga y el equipo confirma cada paso.',
+      flowTitle: 'Cómo funciona',
+      flowIntro: 'Hoy los pacientes esperan al teléfono para conseguir un turno, el mostrador vuelve a tipear las órdenes y a veces el médico abre la historia clínica y la consulta no está.',
       pillarPatientTitle: 'Para los pacientes',
-      pillarPatientFact1: 'El paciente encuentra un servicio escribiendo sus primeras 3 letras, en cualquiera de 10 idiomas',
+      pillarPatientFact1: 'El sitio funciona en 10 idiomas',
       pillarPatientFact2: 'El paciente saca turno por el sitio o por WhatsApp',
       pillarPatientFact3: 'Un solo sitio reúne más de 100 servicios, más de 80 médicos y 11 sedes de atención',
       pillarHospitalTitle: 'Para el hospital',
@@ -340,13 +334,10 @@
       storiesTitle: 'Cómo lo usa la gente',
 
       story1Title: 'Un paciente encuentra un cardiólogo escribiendo tres letras',
-      story1Para1: 'El paciente escribe 3 letras y ve en qué centro de salud hay un cardiólogo, y cuándo.',
 
       story2Title: 'El médico empieza el día con la lista de pacientes preparada',
-      story2Para1: 'El médico abre la lista del día antes de que llegue el primer paciente, con cada orden de derivación adjunta.',
 
       story3Title: 'La IA lee las órdenes antes de que las revise el mostrador',
-      story3Para1: 'Las órdenes suelen llegar como fotos de papeles escritos a mano. La IA lee cada una y el mostrador la aprueba o la rechaza.',
 
       blogPost1Title: 'Tres letras hasta un cardiólogo',
       blogPost1Body:
@@ -388,11 +379,10 @@
       update2Text: '<b><a href="/docs/scan-to-register">Alta por escaneo</a>, prototipo.</b> Una cámara lee el DNI y la credencial de cobertura, completa HSI y aprende formatos de QR desconocidos para el próximo paciente.',
       update3Text: '<b><a href="/docs/health-record-handoff">Envío a la historia clínica durante caídas</a>.</b> Cuando la historia clínica no responde, las altas esperan en una cola local y se envían solas cuando vuelve.',
       update6Text: '<b>Reclamos de identidad.</b> Registrarse con un DNI que ya tiene cuenta abre un reclamo que la mesa de entradas confirma o rechaza, y una cuenta sin verificar no ve datos clínicos (turnos, calendario, laboratorio) hasta que se confirme.',
-      update4Text: '<b>Concepto de resumen clínico.</b> Una nueva sección de esta página compara una nota clínica típica de IA, que es casi todo texto, con nuestro diseño de un resumen más claro con íconos, alertas y gráficos de tendencia combinados. Es un concepto con datos ficticios y todavía no está en el producto.',
 
       invitationsTitle: 'Para quién es',
       inviteOrgRole: 'Hospitales, clínicas y centros de salud',
-      inviteOrgText: 'Human Rounds se ocupa de los turnos, la revisión de las órdenes de derivación y la carga de las consultas en la historia clínica. Corre en tu propio servidor, así que los datos quedan con vos.',
+      inviteOrgText: 'Human Rounds corre en tu propio servidor, así que los datos quedan con vos.',
       inviteOrgFact2: 'La primera instalación funciona en el Hospital de Pinamar, en Argentina.',
       inviteDevRole: 'Desarrolladores',
       inviteDevText: 'Los conectores de identidad, cobertura e historia clínica son módulos separados, así que podés sumar los sistemas de tu región con un pull request.',

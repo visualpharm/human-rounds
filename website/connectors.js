@@ -176,7 +176,7 @@
 
   function iconSrc(name) { return ICON_DIR + name + '.svg' + ICON_V; }
 
-  function row(opts) {
+  function row(opts, withStatus) {
     var tr = el('tr');
     tr.setAttribute('role', 'row');
     var nameCell = el('th', 'conn-name');
@@ -191,6 +191,7 @@
     var what = el('td', 'conn-what', opts.what);
     what.setAttribute('role', 'cell');
     tr.appendChild(what);
+    if (!withStatus) return tr;
     var status = el('td', 'conn-status');
     status.setAttribute('role', 'cell');
     var badge = el('span', 'conn-badge conn-badge--' + opts.status);
@@ -221,13 +222,17 @@
   }
 
   function renderTable() {
+    var rows = rowsFor(state.tab);
+    // A column that says "Live" in every row says nothing: it shows up only
+    // when at least one row is not live.
+    var withStatus = rows.some(function (r) { return r.status !== 'live'; });
     var table = el('table', 'conn-table');
     table.setAttribute('role', 'table');
     var head = el('thead');
     head.setAttribute('role', 'rowgroup');
     var hr = el('tr');
     hr.setAttribute('role', 'row');
-    ['connColName', 'connColWhat', 'connColStatus'].forEach(function (key) {
+    ['connColName', 'connColWhat'].concat(withStatus ? 'connColStatus' : []).forEach(function (key) {
       var th = el('th', null, t(key));
       th.scope = 'col';
       th.setAttribute('role', 'columnheader');
@@ -237,7 +242,7 @@
     table.appendChild(head);
     var body = el('tbody');
     body.setAttribute('role', 'rowgroup');
-    rowsFor(state.tab).forEach(function (r) { body.appendChild(row(r)); });
+    rows.forEach(function (r) { body.appendChild(row(r, withStatus)); });
     table.appendChild(body);
     panelEl.textContent = '';
     panelEl.appendChild(table);

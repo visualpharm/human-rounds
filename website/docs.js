@@ -44,14 +44,13 @@
   var V = '?v=1215'; /* one cache version for every docs picture */
   /* A phone gets the same mockup rendered at 390 px (name-phone[-es].png), so the
      text in it stays readable; the zoom keeps the full desktop picture. */
-  function shot(file, alt, caption) {
+  function shot(file, alt) {
     var phone = file.replace(/(-es)?\.png$/, '-phone$1.png');
     return '<figure class="docs-shot">' +
       '<button type="button" data-photozoom data-photozoom-src="' + SHOT + file + V + '"' +
       ' data-photozoom-alt="' + alt + '" aria-label="' + alt + '">' +
       '<picture><source media="(max-width: 560px)" srcset="' + SHOT + phone + V + '">' +
-      '<img src="' + SHOT + file + V + '" alt="' + alt + '" loading="lazy"></picture></button>' +
-      (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>';
+      '<img src="' + SHOT + file + V + '" alt="' + alt + '" loading="lazy"></picture></button></figure>';
   }
 
   /* Step-by-step pictures (line drawings, /web/illustrations/step-*.png and
@@ -137,8 +136,7 @@
         lead: 'A patient photographs the paper referral, and the AI reads it, handwriting included, and proposes the specialty, the doctor and a time. Staff approve or reject the proposal with one click.',
         status: 'Live. Needs an AI key; without one the request still arrives with its photo, and staff read the order themselves.',
         body:
-          shot('referral-orders.png', 'The staff queue of referral orders read by AI',
-               'Each request carries the AI’s reading, the order photo, and one click to approve.') +
+          shot('referral-orders.png', 'The staff queue of referral orders read by AI') +
           '<h2>What the AI pulls off the paper</h2>' +
           '<ul>' +
             '<li>The <b>specialty or study</b> requested, matched against the catalogue of what this installation actually offers.</li>' +
@@ -158,8 +156,7 @@
         lead: 'Before the first patient of the day, the list is already read: a triage colour per row, the reason in the patient’s own words, and a summary drawn from the record.',
         status: 'Today’s patient list is live at the Pinamar installation. The triage colour and the record summary are live in the product and need the interview and an AI key. Reading history from an outside record system is planned.',
         body:
-          shot('prepared-clinician.png', 'Today’s patient list with a pre-visit summary open',
-               'Today’s list on the left, the pre-visit summary of the selected patient on the right.') +
+          shot('prepared-clinician.png', 'Today’s patient list with a pre-visit summary open') +
           '<h2>What the summary carries</h2>' +
           '<ul>' +
             '<li><b>The reason</b>, taken from the pre-consult interview, in the patient’s words.</li>' +
@@ -179,8 +176,7 @@
         lead: 'A camera at the desk reads the ID barcode and the insurance QR, and fills the health-record registration. A credential format nobody has seen before is learned once and recognised from then on.',
         status: 'Prototype. Built and tested, not yet running in production.',
         body:
-          shot('scan-to-register.png', 'The reception desk registration screen with a scanned document',
-               'The document is read at the desk; the fields land in the health record without retyping.') +
+          shot('scan-to-register.png', 'The reception desk registration screen with a scanned document') +
           '<h2>What it reads</h2>' +
           '<ul>' +
             '<li>The national ID barcode. Its document number, sex and date of birth are reliable, while accented names come out approximate, because the barcode is plain ASCII.</li>' +
@@ -199,8 +195,7 @@
         lead: 'An approved appointment has to reach the health record. Either the server pushes it and retries until it lands, or a browser extension loads it in one click where the record system gives a server no way in.',
         status: 'Live at the Pinamar installation through the browser extension. The server push with retries is built and switched off there.',
         body:
-          shot('health-record-handoff.png', 'The health-record queue showing retries in progress',
-               'The queue drains itself. Nobody re-enters an appointment because a system was down.') +
+          shot('health-record-handoff.png', 'The health-record queue showing retries in progress') +
           '<h2>Nothing breaks because of an integration</h2>' +
           '<p>The rule is that <b>local state is committed first</b>. Once staff approve, the appointment exists, and the handoff runs as a background job. A failed push becomes a queue entry with a retry time, so the front desk never sees an error it has to interpret.</p>' +
           '<p>The same rule covers email and messaging: a missing key means a notification is skipped, never that a booking fails.</p>' +
@@ -217,7 +212,7 @@
         lead: 'How a patient gets an appointment, from the first letters they type to the reminder the day before.',
         status: 'Live at the Pinamar installation.',
         body:
-          shot('booking.png', 'Cardiology doctors, each with the first free time and More times', '') +
+          shot('booking.png', 'Cardiology doctors, each with the first free time and More times') +
           '<h2>Finding the service</h2>' +
           '<p>The patient types what they are looking for, and the search answers from the first letters, across the hospital and every health centre at once. It matches on word roots, so <i>cardio</i> finds cardiology and <i>traumato</i> finds traumatology, and it searches specialties, service names and the professionals themselves.</p>' +
           '<p>What it never does is invent an option. A service that is attended first-come-first-served is labelled as such and leads to its opening hours instead of a calendar. A service the installation does not offer says so and points at the ones it does.</p>' +
@@ -226,7 +221,6 @@
             '<li><b>The slots are real.</b> They come from the professional’s own agenda, minus what is already taken, minus that day’s closures. Nothing is offered that the desk would then have to undo.</li>' +
             '<li><b>Nearest first, grouped by day.</b> The patient sees the first date that exists and can walk forward from it.</li>' +
             '<li><b>A chosen slot is held</b> while they finish: three minutes for a signed-in patient, ten for someone who still has to sign in. Two people cannot take the same time, and an abandoned booking releases the slot on its own.</li>' +
-            '<li><b>The first appointment shown is the earliest one, and the others follow it.</b> Every band that promises a time leads to a flow that can actually give it.</li>' +
           '</ul>' +
           '<h2>Three doors, one appointment</h2>' +
           '<p>A patient can book <b>on the site</b>, <b>in the chat</b> on the corner of the page, or <b>on WhatsApp</b>. In each case the assistant asks the same questions and produces the same request. The chat needs an AI key and WhatsApp needs its connector; a door that is not connected is not shown. A conversation that starts on WhatsApp can be tied to the account already logged in on the site with a short code, so nobody dictates their ID number twice.</p>' +
@@ -256,7 +250,7 @@
         status: 'Live at the Pinamar installation.',
         body:
           shot('referral-orders.png', 'The Requests list, with the AI’s reading of each referral order') +
-          '<p>Every request lands in one list, oldest first, with the AI’s reading of the referral order already attached: what study it asks for, which specialty it belongs to, whether the professional’s signature and licence are there. The person at the desk approves, rejects, or edits and then approves.</p>' +
+          '<p>The oldest request comes first. The AI’s reading shows what study the referral order asks for, which specialty it belongs to, and whether the professional’s signature and licence are there. The person at the desk approves, rejects, or edits and then approves.</p>' +
           '<p>Approving a request books the appointment, sends it to the health record and emails the patient. If the health record is down, the booking and the email still happen, and the record receives the appointment later. Detail: <a href="/docs/health-record-handoff">Health-record handoff</a>.</p>' +
           '<p>To reject a request, staff pick a reason from a short list. The patient reads that reason, and it tells them what to fix, so it comes from the list and is never typed by hand. When a new reason comes up often, an administrator adds it to the list in the panel.</p>' +
           '<h2>Today’s patients</h2>' +
@@ -305,7 +299,7 @@
           '<pre><code>apt-get install poppler-utils ffmpeg postgresql-client tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng\npip install -r requirements.txt\nDATABASE_URL=postgresql://user:password@localhost/humanrounds TURNOS_ASGI=1 PORT=7700 python3 asgi_main.py</code></pre>' +
           '<p><code>poppler-utils</code> turns a referral order that arrives as a PDF into an image before the AI reads it, <code>ffmpeg</code> converts patients’ voice messages, <code>tesseract-ocr</code> reads text off uploaded documents, and <code>postgresql-client</code> takes the database dumps for backups. The schema is created on the first start.</p>' +
           '<h2>Server size</h2>' +
-          '<p>One small virtual machine is enough to start a hospital and its health centres. No load figures are published yet. The AI provider bills the AI features separately, per use. There is no Redis and no message broker to deploy: background jobs wait in a queue inside the same Postgres.</p>' +
+          '<p>One small virtual machine is enough to start a hospital and its health centres. No load figures are published yet. The AI provider bills the AI features separately, per use.</p>' +
           '<h2>Backups</h2>' +
           '<p>The built-in backup encrypts the database dump and the uploaded files (photos and PDFs of referral orders, document photos) and sends both to S3-compatible storage you choose. Uploaded files are the one thing a database dump cannot bring back, so keep their directory on a volume that is backed up.</p>' +
           '<h2>What runs in the background</h2>' +
@@ -461,8 +455,7 @@
         lead: 'El paciente le saca una foto a la orden en papel, y la IA la lee, aunque esté escrita a mano, y propone especialidad, médico y horario. El equipo aprueba o rechaza la propuesta con un clic.',
         status: 'Funcionando. Necesita una clave de IA; sin ella la solicitud llega igual con su foto y el equipo lee la orden.',
         body:
-          shot('referral-orders-es.png', 'La cola de solicitudes con la lectura de la IA',
-               'Cada solicitud llega con la lectura de la IA, la foto de la orden y un clic para aprobar.') +
+          shot('referral-orders-es.png', 'La cola de solicitudes con la lectura de la IA') +
           '<h2>Qué saca del papel</h2>' +
           '<ul>' +
             '<li>La <b>especialidad o el estudio</b> pedido, cruzado contra el catálogo de lo que esta instalación realmente ofrece.</li>' +
@@ -482,8 +475,7 @@
         lead: 'Antes del primer paciente del día, la lista ya está leída: un color de triage por fila, el motivo en palabras del paciente y un resumen armado con la historia clínica.',
         status: 'La lista de pacientes del día funciona en la instalación de Pinamar. El color de triage y el resumen de la historia funcionan en el producto y necesitan la entrevista y una clave de IA. Leer antecedentes de un sistema de historia clínica externo está planeado.',
         body:
-          shot('prepared-clinician-es.png', 'La lista de pacientes de hoy con un resumen previo abierto',
-               'La lista del día a la izquierda; a la derecha, el resumen previo del paciente elegido.') +
+          shot('prepared-clinician-es.png', 'La lista de pacientes de hoy con un resumen previo abierto') +
           '<h2>Qué trae el resumen</h2>' +
           '<ul>' +
             '<li><b>El motivo</b>, tomado de la entrevista previa, en palabras del paciente.</li>' +
@@ -503,8 +495,7 @@
         lead: 'Una cámara en la ventanilla lee el código del documento y el QR de la credencial, y completa el registro en la historia clínica. Un formato de credencial que nadie vio antes se aprende una vez y después se reconoce solo.',
         status: 'Prototipo. Construido y probado, todavía no en producción.',
         body:
-          shot('scan-to-register-es.png', 'La pantalla de registro en la ventanilla con un documento leído',
-               'El documento se lee en la ventanilla y los campos entran a la historia clínica sin tipear.') +
+          shot('scan-to-register-es.png', 'La pantalla de registro en la ventanilla con un documento leído') +
           '<h2>Qué lee</h2>' +
           '<ul>' +
             '<li>El código de barras del DNI. El número, el sexo y la fecha de nacimiento son confiables, y los nombres con acento salen aproximados, porque el código es ASCII simple.</li>' +
@@ -523,8 +514,7 @@
         lead: 'Un turno aprobado tiene que llegar a la historia clínica. O lo envía el servidor y lo reintenta hasta que entra, o lo carga en un clic una extensión del navegador donde el sistema no le da entrada a un servidor.',
         status: 'Funcionando en la instalación de Pinamar con la extensión del navegador. El envío por servidor con reintentos está construido y apagado ahí.',
         body:
-          shot('health-record-handoff-es.png', 'La cola de envíos a la historia clínica reintentando',
-               'La cola se vacía sola. Nadie vuelve a cargar un turno porque un sistema se cayó.') +
+          shot('health-record-handoff-es.png', 'La cola de envíos a la historia clínica reintentando') +
           '<h2>Nada se rompe por una integración</h2>' +
           '<p>La regla es que <b>primero se guarda acá</b>. Cuando el equipo aprueba, el turno ya existe, y el envío corre como un trabajo en segundo plano. Un envío fallido queda como una fila en una cola con hora de reintento, así la ventanilla nunca ve un error que tenga que interpretar.</p>' +
           '<p>Lo mismo vale para el mail y los mensajes: si falta una clave se saltea la notificación, nunca se cae el turno.</p>' +
@@ -541,7 +531,7 @@
         lead: 'Cómo un paciente consigue un turno, desde las primeras letras que tipea hasta el recordatorio del día anterior.',
         status: 'Funcionando en la instalación de Pinamar.',
         body:
-          shot('booking-es.png', 'Médicos de cardiología, cada uno con su primer horario libre y Más horarios', '') +
+          shot('booking-es.png', 'Médicos de cardiología, cada uno con su primer horario libre y Más horarios') +
           '<h2>Encontrar el servicio</h2>' +
           '<p>El paciente escribe lo que busca y la búsqueda contesta desde las primeras letras, en el hospital y en todos los centros de salud a la vez. Compara raíces de palabra, así <i>cardio</i> encuentra cardiología y <i>traumato</i> encuentra traumatología, y busca en especialidades, en nombres de servicio y en los profesionales.</p>' +
           '<p>Lo que nunca hace es inventar una opción. Un servicio por orden de llegada aparece dicho así y lleva a los horarios de atención en lugar de un calendario. Un servicio que la instalación no ofrece lo dice y muestra los que sí.</p>' +
@@ -550,7 +540,6 @@
             '<li><b>Los horarios son reales.</b> Salen de la agenda del profesional, menos lo ya tomado, menos los cierres de ese día. No se ofrece nada que después la ventanilla tenga que deshacer.</li>' +
             '<li><b>El más cercano primero, agrupado por día.</b> El paciente ve la primera fecha que existe y desde ahí camina para adelante.</li>' +
             '<li><b>El horario elegido queda reservado</b> mientras termina: tres minutos para quien ya entró con su cuenta, diez para quien todavía tiene que entrar. Dos personas no pueden tomar el mismo, y un trámite abandonado libera el horario solo.</li>' +
-            '<li><b>El primer turno que se muestra es el más temprano, y los demás vienen después.</b> Toda pantalla que promete un horario lleva a un flujo que de verdad puede darlo.</li>' +
           '</ul>' +
           '<h2>Tres puertas, un mismo turno</h2>' +
           '<p>Se puede sacar turno <b>en el sitio</b>, <b>en el chat</b> de la esquina de la página o <b>por WhatsApp</b>: el asistente hace las mismas preguntas y produce la misma solicitud. El chat necesita una clave de IA y WhatsApp necesita su conector; una puerta que no está conectada no se muestra. Una conversación que arranca en WhatsApp se ata con un código corto a la cuenta que ya está logueada en el sitio, así nadie dicta el número de documento dos veces.</p>' +
@@ -580,7 +569,7 @@
         status: 'Funcionando en la instalación de Pinamar.',
         body:
           shot('referral-orders-es.png', 'La lista de Solicitudes, con la lectura de la IA de cada orden') +
-          '<p>Cada solicitud cae en una sola lista, la más vieja primero, con la lectura de la orden ya hecha al lado: qué estudio pide, a qué especialidad corresponde, si están la firma y la matrícula del profesional. La persona de la ventanilla aprueba, rechaza, o corrige y aprueba.</p>' +
+          '<p>La solicitud más vieja va primero. La lectura de la IA muestra qué estudio pide la orden, a qué especialidad corresponde y si están la firma y la matrícula del profesional. La persona de la ventanilla aprueba, rechaza, o corrige y aprueba.</p>' +
           '<p>Al aprobar una solicitud se da el turno, se envía a la historia clínica y se le avisa al paciente por mail. Si la historia clínica está caída, el turno y el aviso salen igual, y la historia recibe el turno más tarde. Detalle: <a href="/docs/health-record-handoff">Envío a la historia clínica</a>.</p>' +
           '<p>Para rechazar una solicitud, el equipo elige un motivo de una lista corta. El paciente lee ese motivo y sabe qué tiene que corregir, por eso sale de la lista y no se escribe a mano. Cuando un motivo nuevo se repite, la administración lo agrega a la lista en el panel.</p>' +
           '<h2>Los pacientes de hoy</h2>' +
@@ -629,7 +618,7 @@
           '<pre><code>apt-get install poppler-utils ffmpeg postgresql-client tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng\npip install -r requirements.txt\nDATABASE_URL=postgresql://user:password@localhost/humanrounds TURNOS_ASGI=1 PORT=7700 python3 asgi_main.py</code></pre>' +
           '<p><code>poppler-utils</code> convierte en imagen una orden que llega en PDF antes de que la lea la IA, <code>ffmpeg</code> convierte los mensajes de voz de los pacientes, <code>tesseract-ocr</code> lee el texto de los documentos subidos y <code>postgresql-client</code> saca los dumps de la base para los backups. El esquema se crea en el primer arranque.</p>' +
           '<h2>Tamaño del servidor</h2>' +
-          '<p>Una máquina virtual chica alcanza para arrancar con un hospital y sus centros de salud. Todavía no hay cifras de carga publicadas. Las funciones de IA las cobra aparte el proveedor de IA, por uso. No hay Redis ni broker de mensajes para desplegar: los trabajos de fondo esperan en una cola dentro del mismo Postgres.</p>' +
+          '<p>Una máquina virtual chica alcanza para arrancar con un hospital y sus centros de salud. Todavía no hay cifras de carga publicadas. Las funciones de IA las cobra aparte el proveedor de IA, por uso.</p>' +
           '<h2>Backups</h2>' +
           '<p>El backup incluido cifra el dump de la base y los archivos subidos (fotos y PDF de órdenes, fotos de documentos) y manda los dos a un almacenamiento compatible con S3 que elijas. Lo subido es lo único que un dump de la base no recupera, así que su directorio tiene que estar en un volumen con backup.</p>' +
           '<h2>Qué corre de fondo</h2>' +

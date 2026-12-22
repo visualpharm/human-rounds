@@ -119,10 +119,6 @@
 .docs-shot button:hover { border-color: var(--ink); }
 .docs-shot picture { display: block; }
 .docs-shot img { display: block; width: 100%; height: auto; }
-.docs-shot figcaption {
-  margin-top: 10px;
-  color: var(--ink);
-}
 
 /* ---------- step pictures ---------- */
 
@@ -255,13 +251,10 @@
   .docs-article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .docs-shot { margin-inline: calc(50% - 50vw); }
   .docs-shot button { border-radius: 0; border-left: 0; border-right: 0; }
-  /* The caption is text, not the shot: it keeps the header's left edge. */
-  .docs-shot figcaption { padding-inline: 32px; }
 }
 /* One left edge with the header on narrow phones (site.css drops to 16px at 380). */
 @media (max-width: 380px) {
   .docs-shell { width: calc(100% - 32px); }
-  .docs-shot figcaption { padding-inline: 16px; }
 }
 
 /* The last block of an article sits on the shell's own bottom padding. */

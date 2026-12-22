@@ -131,7 +131,6 @@ body.lu .stories-title{padding-inline:var(--inset)}
 body.lu .roadmap-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;align-items:stretch}
 body.lu .story-card{background:var(--paper-deep);border:0;border-radius:8px;padding:28px 26px 32px;gap:12px}
 body.lu .story-card h3{font-size:21px;line-height:24px}
-body.lu .story-card .story-excerpt{font-size:18px;line-height:28px;margin:0;color:#000}
 
 /* latest updates */
 body.lu .updates-section{padding-block:56px}
